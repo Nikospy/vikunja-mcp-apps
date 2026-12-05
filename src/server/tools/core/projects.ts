@@ -13,7 +13,7 @@ export function registerProjectTools(server: McpServer, ctx: ToolContext): void 
     {
       title: "List projects",
       description: `List Vikunja projects with optional filtering.
-Returns id, title, description, is_archived, is_favorite, parent_project_id and identifier.
+Returns id, title, description, is_archived, is_favorite, parent_project_id, and identifier when one is set in Vikunja.
 For a richer overview including labels and stats use vikunja_workspace_metadata instead.`,
       inputSchema: z.object({
         filters: z

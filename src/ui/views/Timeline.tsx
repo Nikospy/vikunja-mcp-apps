@@ -3,7 +3,7 @@
  * Drag a bar to move it, drag an edge to resize; with the keyboard, focus a bar and use
  * ← → to move, Shift+← → to change the end. Changes are saved per day.
  */
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import type { TaskCard, TimelineView } from "../../shared/views";
 import { Row } from "../components/Card";
 import { Priority } from "../components/bits";
@@ -12,11 +12,14 @@ import { addDays, count, dayNumber, dayOf, diffDays, monthLabel, today, weekdayL
 import { useStore } from "../store";
 
 type Zoom = "day" | "week" | "month";
-const DAY_W: Record<Zoom, number> = { day: 40, week: 20, month: 8 };
+const DAY_W: Record<Zoom, number> = { day: 40, week: 20, month: 6 };
 const ROW_H = 40;
 /** Room after the last day for labels of bars and milestones that end there. */
 const TAIL = 96;
 const HEAD_H = 56;
+/** Days added when the user scrolls to either edge: the chart grows as far as they scroll. */
+const GROW = 60;
+const MAX_BEFORE = 730;
 
 interface Span {
   start: string;
@@ -38,13 +41,16 @@ function spanOf(c: TaskCard): Span | null {
 export function Timeline({ view }: { view: TimelineView }) {
   const store = useStore();
   const { query } = store;
-  const days = Math.max(1, diffDays(view.range.start, view.range.end) + 1);
+  const taskDays = Math.max(1, diffDays(view.range.start, view.range.end) + 1);
   const scroller = useRef<HTMLDivElement>(null);
-  // Pick the closest zoom at which the whole range fits the available width.
+  // Pick the closest zoom at which the tasks' range fits the available width.
   const [zoom, setZoom] = useState<Zoom>(() => {
     const avail = Math.max(320, window.innerWidth - 220 - 48);
-    return days * DAY_W.day <= avail ? "day" : days * DAY_W.week <= avail * 1.25 ? "week" : "month";
+    return taskDays * DAY_W.day <= avail ? "day" : taskDays * DAY_W.week <= avail * 1.25 ? "week" : "month";
   });
+  // Room around the tasks' range, grown by scrolling to an edge.
+  const [pad, setPad] = useState({ before: 14, after: 45 });
+  const shift = useRef(0);
   const [drafts, setDrafts] = useState<Record<number, Span>>({});
   // Width of the chart area (scroller minus the sticky names column), measured live.
   const [chartW, setChartW] = useState(0);
@@ -60,8 +66,11 @@ export function Timeline({ view }: { view: TimelineView }) {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  // "Months" stretches or squeezes to fit the whole range; days and weeks keep a fixed scale.
-  const dayW = zoom === "month" && chartW > 0 ? Math.max(3, Math.min(DAY_W.week, (chartW - TAIL) / days)) : DAY_W[zoom];
+  // Fixed scale per zoom; the chart always fills the width and scrolls sideways beyond it.
+  const dayW = DAY_W[zoom];
+  const start = addDays(view.range.start, -pad.before);
+  const days = Math.max(diffDays(start, addDays(view.range.end, pad.after)) + 1, chartW > 0 ? Math.ceil((chartW - TAIL) / dayW) + 1 : 0);
+  const end = addDays(start, days - 1);
   const width = days * dayW + TAIL;
   const t = today();
 
@@ -70,30 +79,48 @@ export function Timeline({ view }: { view: TimelineView }) {
     [view.tasks, query, drafts],
   );
   const rowIndex = new Map(rows.map((r, i) => [r.card.id, i]));
-  const x = (day: string) => diffDays(view.range.start, day) * dayW;
+  const x = (day: string) => diffDays(start, day) * dayW;
+
+  // Days prepended on the left: keep what the user looks at in place.
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (el && shift.current) {
+      el.scrollLeft += shift.current;
+      shift.current = 0;
+    }
+  }, [pad.before]);
+  const onScroll = () => {
+    const el = scroller.current;
+    if (!el) return;
+    if (el.scrollLeft + el.clientWidth > el.scrollWidth - dayW * 10) setPad((p) => ({ ...p, after: p.after + GROW }));
+    if (el.scrollLeft < dayW * 3 && pad.before < MAX_BEFORE && !shift.current) {
+      shift.current = GROW * dayW;
+      setPad((p) => ({ ...p, before: p.before + GROW }));
+    }
+  };
 
   // Scroll so today (or the first bar) is in view on first render.
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
-    const anchor = t >= view.range.start && t <= view.range.end ? t : rows[0]?.span.start;
+    const anchor = t >= start && t <= end ? t : rows[0]?.span.start;
     if (anchor) el.scrollLeft = Math.max(0, x(anchor) - el.clientWidth * 0.3);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zoom, view.generatedAt]);
 
   const months = useMemo(() => {
     const out: { label: string; left: number; width: number }[] = [];
-    let d = view.range.start;
-    while (d <= view.range.end) {
+    let d = start;
+    while (d <= end) {
       const monthStart = d;
-      let end = d;
-      while (end <= view.range.end && end.slice(0, 7) === monthStart.slice(0, 7)) end = addDays(end, 1);
-      out.push({ label: monthLabel(monthStart), left: x(monthStart), width: diffDays(monthStart, end) * dayW });
-      d = end;
+      let next = d;
+      while (next <= end && next.slice(0, 7) === monthStart.slice(0, 7)) next = addDays(next, 1);
+      out.push({ label: monthLabel(monthStart), left: x(monthStart), width: diffDays(monthStart, next) * dayW });
+      d = next;
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view.range.start, view.range.end, dayW]);
+  }, [start, end, dayW]);
 
   const commit = (card: TaskCard, span: Span) => {
     setDrafts((d) => ({ ...d, [card.id]: span }));
@@ -132,7 +159,7 @@ export function Timeline({ view }: { view: TimelineView }) {
       {rows.length === 0 ? (
         <p className="hint">{query ? "No matches." : "No task in this scope has dates yet. Set a start, end or due date to place it on the timeline."}</p>
       ) : (
-        <div className="gantt" ref={scroller} style={{ ["--day-w" as string]: `${dayW}px`, ["--row-h" as string]: `${ROW_H}px` }}>
+        <div className="gantt" ref={scroller} onScroll={onScroll} style={{ ["--day-w" as string]: `${dayW}px`, ["--row-h" as string]: `${ROW_H}px` }}>
           <div className="gantt-grid" style={{ width: `calc(var(--name-w) + ${width}px)` }}>
             <div className="gantt-corner" style={{ height: HEAD_H }}>
               <span className="eyebrow">Task</span>
@@ -149,7 +176,7 @@ export function Timeline({ view }: { view: TimelineView }) {
                 </span>
               ))}
               {zoom !== "month"
-                ? Array.from({ length: days }, (_, i) => addDays(view.range.start, i)).map((d) =>
+                ? Array.from({ length: days }, (_, i) => addDays(start, i)).map((d) =>
                     zoom === "day" || new Date(`${d}T12:00:00Z`).getUTCDay() === 1 ? (
                       <span key={d} className={`gantt-day${d === t ? " is-today" : ""}`} style={{ left: x(d), width: zoom === "day" ? dayW : dayW * 7 }}>
                         {zoom === "day" ? `${weekdayLetter(d)} ${dayNumber(d)}` : dayNumber(d)}
@@ -171,8 +198,8 @@ export function Timeline({ view }: { view: TimelineView }) {
             </ul>
 
             <div className="gantt-body" style={{ width, height: rows.length * ROW_H }}>
-              <Weekends start={view.range.start} days={days} dayW={dayW} />
-              {t >= view.range.start && t <= view.range.end ? <span className="gantt-today" style={{ left: x(t) + dayW / 2 }} aria-hidden="true" /> : null}
+              <Weekends start={start} days={days} dayW={dayW} />
+              {t >= start && t <= end ? <span className="gantt-today" style={{ left: x(t) + dayW / 2 }} aria-hidden="true" /> : null}
               <svg className="gantt-deps" width={width} height={rows.length * ROW_H} aria-hidden="true">
                 {view.dependencies.map((dep) => {
                   const ai = rowIndex.get(dep.from);

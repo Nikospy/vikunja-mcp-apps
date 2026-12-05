@@ -51,11 +51,20 @@ export function toCard(task: VTask, ctx: CardContext): TaskCard {
   };
 }
 
+/**
+ * When the task has to be finished: the due date, else the end date. Users do not tell the two
+ * fields apart, so overdue, today and "next 7 days" use this, never the due date alone.
+ */
+export function deadline(card: Pick<TaskCard, "due" | "end">): string | null {
+  return card.due ?? card.end;
+}
+
 /** One line per task for the model-facing text summary. */
 export function cardLine(card: TaskCard): string {
   const bits = [`#${card.id} ${card.title}`, `[${card.projectTitle}]`];
   if (card.done) bits.push("done");
   if (card.due) bits.push(`due ${card.due.slice(0, 10)}`);
+  else if (card.end) bits.push(`ends ${card.end.slice(0, 10)}`);
   if (card.priority >= 3) bits.push(["", "", "", "high", "urgent", "do now"][card.priority]);
   if (card.percent > 0 && !card.done) bits.push(`${card.percent}%`);
   return bits.join(" · ");

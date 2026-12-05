@@ -7,10 +7,26 @@ import { useStore } from "../store";
 import { Burndown } from "./Burndown";
 import { Columns } from "./Columns";
 
+type BacklogScope = "sprint" | "all" | number;
+
+/** Backlog projects with counts, and the default scope: the sprint's own projects when the backlog has any. */
+function backlogScopes(view: SprintView) {
+  const counts = new Map<number, { title: string; n: number }>();
+  for (const c of view.backlog) counts.set(c.projectId, { title: c.projectTitle, n: (counts.get(c.projectId)?.n ?? 0) + 1 });
+  const inSprint = new Set(view.columns.flatMap((col) => col.tasks.map((t) => t.projectId)));
+  const sprintN = view.backlog.filter((c) => inSprint.has(c.projectId)).length;
+  const projects = [...counts.entries()].sort((a, b) => b[1].n - a[1].n);
+  const fallback: BacklogScope = sprintN > 0 && sprintN < view.backlog.length ? "sprint" : "all";
+  return { projects, inSprint, sprintN, fallback };
+}
+
 export function Sprint({ view }: { view: SprintView }) {
   const store = useStore();
+  const scopes = backlogScopes(view);
+  const [scope, setScope] = useState<BacklogScope>(scopes.fallback);
   if (!view.sprint || !view.stats) return <NoSprint view={view} />;
   const { sprint, stats } = view;
+  const backlog = view.backlog.filter((c) => (scope === "all" ? true : scope === "sprint" ? scopes.inSprint.has(c.projectId) : c.projectId === scope));
   const pct = stats.total ? Math.round((stats.done / stats.total) * 100) : 0;
   const state = sprint.state === "planned" ? `Starts ${dateRange(sprint.start, sprint.start)}` : sprint.state === "closed" ? "Closed" : `${count(stats.daysLeft, "day", "days")} left`;
   return (
@@ -33,15 +49,29 @@ export function Sprint({ view }: { view: SprintView }) {
         <Columns
           columns={view.columns}
           showProject
-          backlog={view.backlog}
+          backlog={backlog}
           onBacklogDrop={(card) => void store.setSprint(card, null)}
           onBacklogToColumn={(card) => void store.setSprint(card, sprint.id)}
           renderBacklog={(list) => (
             <section className="backlog" aria-label="Backlog">
               <h2 className="col-head">
                 <span className="col-title">Backlog</span>
-                <span className="col-count">{view.backlogTotal}</span>
+                <span className="col-count">{scope === "all" ? view.backlogTotal : backlog.length}</span>
               </h2>
+              {scopes.projects.length > 1 ? (
+                <label className="backlog-scope">
+                  <span className="sr-only">Show backlog from</span>
+                  <select value={String(scope)} onChange={(e) => setScope(e.target.value === "all" || e.target.value === "sprint" ? e.target.value : Number(e.target.value))}>
+                    {scopes.sprintN > 0 && scopes.sprintN < view.backlog.length ? <option value="sprint">Projects in this sprint ({scopes.sprintN})</option> : null}
+                    <option value="all">All projects ({view.backlogTotal})</option>
+                    {scopes.projects.map(([id, p]) => (
+                      <option key={id} value={id}>
+                        {p.title} ({p.n})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : null}
               <p className="hint">Drag a task onto the board to add it to {sprint.name}.</p>
               {list}
               {view.backlogTotal > view.backlog.length ? <p className="hint">Showing the {view.backlog.length} highest-priority tasks.</p> : null}

@@ -156,6 +156,37 @@ describe.skipIf(!RUN)("MCP Apps views end to end", () => {
     await page.close();
   }, 60000);
 
+  it("timeline: the chart fills the width, scrolls sideways and grows at both edges", async () => {
+    const { page, frame } = await open("vikunja_show_timeline", { project: "Website relaunch" });
+    await frame.locator('button:has-text("Months")').click();
+    const gantt = frame.locator(".gantt");
+    const size = () => gantt.evaluate((el) => ({ sw: el.scrollWidth, cw: el.clientWidth, sl: el.scrollLeft }));
+    const first = await size();
+    expect(first.sw).toBeGreaterThan(first.cw);
+    await gantt.evaluate((el) => el.scrollTo({ left: el.scrollWidth }));
+    await expect.poll(async () => (await size()).sw).toBeGreaterThan(first.sw);
+    const grown = await size();
+    await gantt.evaluate((el) => el.scrollTo({ left: 0 }));
+    // Days are prepended on the left and the view keeps its place, so it is not stuck at 0.
+    await expect.poll(async () => (await size()).sl).toBeGreaterThan(0);
+    expect((await size()).sw).toBeGreaterThan(grown.sw);
+    await shot(page, "timeline-scrolled");
+    await page.close();
+  }, 60000);
+
+  it("sprint planner: the backlog can be limited to one project", async () => {
+    const { page, frame } = await open("vikunja_show_sprint", {});
+    const select = frame.locator(".backlog-scope select");
+    await expect.poll(() => select.count()).toBe(1);
+    const option = select.locator("option").filter({ hasNotText: /^(All projects|Projects in this sprint)/ }).first();
+    const [value, label] = [await option.getAttribute("value"), (await option.textContent())!];
+    await select.selectOption(value!);
+    const expected = Number(label.match(/\((\d+)\)$/)![1]);
+    await expect.poll(() => frame.locator(".backlog .card").count()).toBe(expected);
+    await shot(page, "sprint-backlog-scope");
+    await page.close();
+  }, 60000);
+
   it("sprint planner: dragging from the backlog adds the task to the sprint", async () => {
     const { page, frame } = await open("vikunja_show_sprint", {});
     const card = frame.locator(".backlog .card").first();

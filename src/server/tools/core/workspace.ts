@@ -36,7 +36,7 @@ export function registerWorkspaceTools(server: McpServer, ctx: ToolContext): voi
       description: `Discover everything needed to work with this Vikunja: projects, labels, the priority scale, counts and syntax reference.
 Use this tool at the START of a session, and again whenever you need to turn a project or label name into an id.
 Returns:
-  - projects (id, title, identifier)
+  - projects (id, title, identifier when set)
   - labels (id, title, color)
   - priorities: the real 0-5 scale with names
   - statistics: open / done / overdue task counts, computed server-side

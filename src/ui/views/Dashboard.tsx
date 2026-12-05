@@ -62,7 +62,7 @@ export function Dashboard({ view }: { view: DashboardView }) {
         <div className="dash">
           <div className="dash-main">
             <Section title="Needs attention" cards={focus} emptyText="Nothing overdue or due today." />
-            <Section title="Next 7 days" cards={view.upcoming} emptyText="Nothing due this week." />
+            <Section title="Next 7 days" cards={view.upcoming} emptyText="Nothing due or ending this week." />
             {inProgress.length ? <Section title="Also in progress" cards={inProgress} emptyText="" /> : null}
           </div>
           <div className="dash-side">

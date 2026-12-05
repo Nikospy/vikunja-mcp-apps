@@ -56,11 +56,13 @@ export function Priority({ value, withText = false }: { value: number; withText?
   );
 }
 
-export function Due({ card }: { card: Pick<TaskCard, "due" | "done"> }) {
-  const info = dueInfo(card.due, card.done);
+/** The deadline chip: due date, else end date (the same rule the dashboard counts by). */
+export function Due({ card }: { card: Pick<TaskCard, "due" | "end" | "done"> }) {
+  const when = card.due ?? card.end;
+  const info = dueInfo(when, card.done);
   if (!info) return null;
   return (
-    <span className={`due due-${info.tone}`} title={`Due ${card.due?.slice(0, 10)}`}>
+    <span className={`due due-${info.tone}`} title={`${card.due ? "Due" : "Ends"} ${when?.slice(0, 10)}`}>
       {info.label}
     </span>
   );

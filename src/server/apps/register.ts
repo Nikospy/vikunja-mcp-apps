@@ -86,14 +86,17 @@ Use when the user asks what is going on, what to focus on, or for a status overv
     {
       title: "Show kanban board",
       description: `Open an interactive kanban board. The user can drag cards between columns, which moves the task in Vikunja.
-- project: board of one project (its own kanban buckets).
+- project: board of one project (its own kanban buckets). Shows the sprint its cards are in.
 - sprint: board of a sprint across projects ("current" by default; id or name). Buckets with the same name are merged, every project's done bucket forms one Done column.
-- filter: board for any Vikunja filter, e.g. "priority >= 4 && done = false".
-With no arguments shows the current sprint, or asks for a project if there is none.`,
+- project + sprint: only that sprint's cards in the project.
+- filter: board for any Vikunja filter, e.g. "priority >= 4". Combines with project or sprint.
+With no arguments shows the current sprint, or all open work if there is none.
+Done column: the 30 most recently finished tasks by default; include_done=false hides done tasks, include_done=true shows all of them.`,
       inputSchema: z.object({
         project: ref.optional().describe("Project id or name."),
         sprint: ref.optional().describe('Sprint id or name, or "current" / "next" / "previous".'),
         filter: z.string().optional().describe("Vikunja filter query."),
+        include_done: z.boolean().optional().describe("false: open tasks only. true: every done task. Default: the 30 most recently done."),
       }),
       annotations: READ_ONLY,
       _meta: VIEW_META,
@@ -130,9 +133,11 @@ Scope with project (includes sub-projects), sprint, or filter. Done tasks from t
       title: "Show sprint planner",
       description: `Open the sprint planner: sprint goal, dates, progress and burndown, the sprint board, and the backlog (open tasks in no sprint) to drag into the sprint.
 Use for sprint planning, reviews and stand-ups. Defaults to the current sprint. When no sprint exists the view offers to start one.
+The backlog covers every project; pass project to limit it to one project (the user can also filter it in the view).
 Sprints are managed with vikunja_manage_sprint.`,
       inputSchema: z.object({
         sprint: ref.optional().describe('Sprint id or name, or "current" / "next" / "previous".'),
+        project: ref.optional().describe("Limit the backlog to this project (sub-projects included)."),
       }),
       annotations: READ_ONLY,
       _meta: VIEW_META,

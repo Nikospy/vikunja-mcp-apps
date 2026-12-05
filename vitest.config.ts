@@ -6,5 +6,7 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.ts", "src/**/*.test.ts"],
     testTimeout: 20000,
+    // Live-Vikunja suites write to one test instance; SQLite there answers 500 to concurrent writes.
+    fileParallelism: !(process.env.RUN_INTEGRATION === "1" || process.env.RUN_OAUTH === "1"),
   },
 });

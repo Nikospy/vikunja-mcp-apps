@@ -367,7 +367,7 @@ export function projectView(p: VProject) {
     id: p.id,
     title: p.title,
     description: p.description || null,
-    identifier: p.identifier || null,
+    ...(p.identifier ? { identifier: p.identifier } : {}),
     color: p.hex_color ? `#${p.hex_color.replace(/^#/, "")}` : null,
     is_archived: p.is_archived ?? false,
     is_favorite: p.is_favorite ?? false,
@@ -398,7 +398,9 @@ export function taskView(t: VTask & { comment_count?: number }, ctx: ToolContext
   const tz = ctx.config.timezone;
   const view: Record<string, unknown> = {
     id: t.id,
-    identifier: t.identifier || null,
+    // Same number as in every view (#id). Vikunja's own identifier is a per-project index, which
+    // would give one task two numbers in one conversation.
+    identifier: `#${t.id}`,
     title: t.title,
     description: t.description || null,
     project_id: t.project_id,

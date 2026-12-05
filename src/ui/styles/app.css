@@ -772,6 +772,12 @@ select {
   }
 }
 
+.backlog-scope select {
+  width: 100%;
+  height: 32px;
+  font-size: var(--t-xs);
+}
+
 .backlog .hint {
   padding: 0 var(--s-1);
   font-size: var(--t-xs);

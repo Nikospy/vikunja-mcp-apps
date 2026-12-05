@@ -17,7 +17,7 @@ import type {
 } from "../../shared/views.js";
 import { PRIORITY_LABELS } from "../../shared/views.js";
 import type { ToolContext } from "../context.js";
-import { cardLine, toCard } from "../domain/cards.js";
+import { cardLine, deadline, toCard } from "../domain/cards.js";
 import { addDays, dayIn, startOfWeek } from "../domain/dates.js";
 import { currentSprint, nextSprintName, resolveSprint, sprintStats } from "../domain/sprints.js";
 import { VikunjaError } from "../vikunja/client.js";
@@ -47,8 +47,8 @@ function meta(ctx: ToolContext, base: Base, tool: string, args: Record<string, u
 const localDay = (iso: string | null, tz: string) => (iso ? dayIn(tz, new Date(iso)) : null);
 
 function byUrgency(a: TaskCard, b: TaskCard): number {
-  const ad = a.due ?? "9999";
-  const bd = b.due ?? "9999";
+  const ad = deadline(a) ?? "9999";
+  const bd = deadline(b) ?? "9999";
   if (ad !== bd) return ad.localeCompare(bd);
   return b.priority - a.priority || a.id - b.id;
 }
@@ -96,11 +96,12 @@ export async function buildDashboard(ctx: ToolContext): Promise<Built<DashboardV
   const today = dayIn(tz);
   const weekEnd = addDays(today, 7);
 
-  const overdue = cards.filter((c) => (localDay(c.due, tz) ?? "9999") < today).sort(byUrgency);
-  const dueToday = cards.filter((c) => localDay(c.due, tz) === today).sort(byUrgency);
+  // Deadline = due date, else end date (see deadline()).
+  const overdue = cards.filter((c) => (localDay(deadline(c), tz) ?? "9999") < today).sort(byUrgency);
+  const dueToday = cards.filter((c) => localDay(deadline(c), tz) === today).sort(byUrgency);
   const upcoming = cards
     .filter((c) => {
-      const d = localDay(c.due, tz);
+      const d = localDay(deadline(c), tz);
       return d !== null && d > today && d <= weekEnd;
     })
     .sort(byUrgency);
@@ -145,7 +146,7 @@ export async function buildDashboard(ctx: ToolContext): Promise<Built<DashboardV
   };
 
   const summary = [
-    `Dashboard for ${today} (${tz}). Open: ${cards.length}, overdue: ${overdue.length}, due today: ${dueToday.length}, due in the next 7 days: ${upcoming.length}, in progress: ${inProgress.length}, done in the last 7 days: ${doneCards.length}.`,
+    `Dashboard for ${today} (${tz}). Open: ${cards.length}, overdue: ${overdue.length}, due today: ${dueToday.length}, due or ending in the next 7 days: ${upcoming.length}, in progress: ${inProgress.length}, done in the last 7 days: ${doneCards.length}.`,
     sprint
       ? `Current sprint: ${sprint.name} (id ${sprint.id}, ${sprint.start} → ${sprint.end}), ${sprint.stats.done}/${sprint.stats.total} done, ${sprint.stats.daysLeft} days left.${sprint.goal ? ` Goal: ${sprint.goal}` : ""}`
       : "No active sprint.",
@@ -239,6 +240,8 @@ export async function mergedColumns(
   }
 
   if (deniedAny) notes.push(DENIED_NOTE);
+  // Vikunja does not always apply "done = false" to the done bucket; enforce it here.
+  if (filter && /\bdone = false\b/.test(filter) && !/\|\|/.test(filter)) for (const col of columns.values()) col.tasks = col.tasks.filter((t) => !t.done);
   if (fallback.length) {
     const todo = columns.get("todo") ?? { key: "todo", title: "To do", limit: 0, isDone: false, buckets: [], tasks: [], rank: [0] };
     const done = columns.get(DONE_KEY) ?? { key: DONE_KEY, title: "Done", limit: 0, isDone: true, buckets: [], tasks: [], rank: [1e6] };
@@ -270,42 +273,57 @@ function boardSummary(title: string, columns: BoardColumn[], notes: string[] = [
 
 export async function buildBoard(
   ctx: ToolContext,
-  args: { project?: number | string; sprint?: number | string; filter?: string },
+  args: { project?: number | string; sprint?: number | string; filter?: string; include_done?: boolean },
 ): Promise<Built<BoardView>> {
   const base = await loadBase(ctx);
   const tz = ctx.config.timezone;
+  const hasSprint = args.sprint !== undefined && args.sprint !== "";
+  // include_done: undefined = Done column with the most recently finished tasks; false = open tasks
+  // only; true = every done task.
+  const doneLimit = args.include_done ? 500 : 30;
+  const withDone = (filter: string | undefined) => (args.include_done === false ? and(filter, "done = false") : filter);
+  const doneSource = { ...(args.include_done !== undefined ? { include_done: args.include_done } : {}) };
 
   if (args.project !== undefined && args.project !== "") {
     const project = requireProject(base, args.project);
+    const asked = hasSprint ? requireSprint(ctx, base, args.sprint) : null;
+    const filter = withDone(and(args.filter, asked ? `labels in ${asked.id}` : undefined));
     // Without a readable kanban view the board falls back to To do / Done (see mergedColumns).
     const { view } = await kanbanView(ctx, project.id);
-    const { columns, notes } = await mergedColumns(ctx, base, [project.id], args.filter);
-    const title = project.title;
+    const { columns, notes } = await mergedColumns(ctx, base, [project.id], filter, doneLimit);
+    // The sprint this project's cards belong to: the one asked for, else the current sprint when the
+    // board has its cards, else the active sprint with the most open cards here.
+    const sprint = asked ?? sprintOfCards(base, columns.flatMap((c) => c.tasks), tz);
+    const title = asked ? `${project.title} · ${asked.name}` : project.title;
     return {
       view: {
         view: "board",
-        ...meta(ctx, base, "vikunja_show_board", { project: project.id, ...(args.filter ? { filter: args.filter } : {}) }),
+        ...meta(ctx, base, "vikunja_show_board", { project: project.id, ...(asked ? { sprint: asked.id } : {}), ...(args.filter ? { filter: args.filter } : {}), ...doneSource }),
         title,
         scope: { kind: "project", projectId: project.id, viewId: view?.id ?? 0 },
         columns,
-        sprint: null,
+        sprint,
         notes,
       },
-      summary: boardSummary(`Board of project "${title}" (id ${project.id}).`, columns, notes),
+      summary: boardSummary(
+        `Board of project "${project.title}" (id ${project.id})${asked ? `, only ${asked.name}` : ""}.${sprint ? ` Sprint: ${sprint.name} (id ${sprint.id}, ${sprint.start} → ${sprint.end}).` : ""}`,
+        columns,
+        notes,
+      ),
     };
   }
 
   // No arguments: the current sprint if there is one, otherwise all open work.
-  const noScope = (args.sprint === undefined || args.sprint === "") && !args.filter;
+  const noScope = !hasSprint && !args.filter;
   if (noScope && !currentSprint(base.sprints, tz)) {
-    const filter = "done = false";
+    const filter = args.include_done ? "done = false || done_at >= now-14d" : "done = false";
     const tasks = await ctx.client.getAllTasks({ filter, filter_timezone: tz });
     const projectIds = [...new Set(tasks.map((t) => t.project_id))];
-    const { columns, notes } = await mergedColumns(ctx, base, projectIds, filter);
+    const { columns, notes } = await mergedColumns(ctx, base, projectIds, filter, doneLimit);
     return {
       view: {
         view: "board",
-        ...meta(ctx, base, "vikunja_show_board", {}),
+        ...meta(ctx, base, "vikunja_show_board", doneSource),
         title: "All open work",
         scope: { kind: "filter", filter },
         columns,
@@ -316,16 +334,16 @@ export async function buildBoard(
     };
   }
 
-  if (args.sprint !== undefined || !args.filter) {
+  if (hasSprint || !args.filter) {
     const sprint = requireSprint(ctx, base, args.sprint);
-    const filter = `labels in ${sprint.id}`;
+    const filter = withDone(and(args.filter, `labels in ${sprint.id}`))!;
     const tasks = await ctx.client.getAllTasks({ filter, filter_timezone: tz });
     const projectIds = [...new Set(tasks.map((t) => t.project_id))];
-    const { columns, notes } = await mergedColumns(ctx, base, projectIds, filter);
+    const { columns, notes } = await mergedColumns(ctx, base, projectIds, filter, doneLimit);
     return {
       view: {
         view: "board",
-        ...meta(ctx, base, "vikunja_show_board", { sprint: sprint.id }),
+        ...meta(ctx, base, "vikunja_show_board", { sprint: sprint.id, ...(args.filter ? { filter: args.filter } : {}), ...doneSource }),
         title: sprint.name,
         scope: { kind: "sprint", sprintId: sprint.id },
         columns,
@@ -336,15 +354,15 @@ export async function buildBoard(
     };
   }
 
-  const filter = args.filter!;
+  const filter = withDone(args.filter)!;
   const tasks = await ctx.client.getAllTasks({ filter, filter_timezone: tz });
   const projectIds = [...new Set(tasks.map((t) => t.project_id))];
-  const { columns, notes } = await mergedColumns(ctx, base, projectIds, filter);
+  const { columns, notes } = await mergedColumns(ctx, base, projectIds, filter, doneLimit);
   return {
     view: {
       view: "board",
-      ...meta(ctx, base, "vikunja_show_board", { filter }),
-      title: `Filter: ${filter}`,
+      ...meta(ctx, base, "vikunja_show_board", { filter: args.filter!, ...doneSource }),
+      title: `Filter: ${args.filter}`,
       scope: { kind: "filter", filter },
       columns,
       sprint: null,
@@ -352,6 +370,24 @@ export async function buildBoard(
     },
     summary: boardSummary(`Board for filter "${filter}".`, columns, notes),
   };
+}
+
+/** Joins filter parts with && (each part in parentheses). */
+function and(...parts: (string | undefined)[]): string | undefined {
+  const xs = parts.filter((p): p is string => Boolean(p && p.trim()));
+  if (!xs.length) return undefined;
+  return xs.length === 1 ? xs[0] : xs.map((p) => `(${p})`).join(" && ");
+}
+
+/** The sprint a set of cards is worked in: the current sprint if any card is in it, else the open sprint with most cards. */
+function sprintOfCards(base: Base, cards: TaskCard[], tz: string): SprintInfo | null {
+  const ids = new Map<number, number>();
+  for (const c of cards) if (c.sprintId) ids.set(c.sprintId, (ids.get(c.sprintId) ?? 0) + (c.done ? 0.01 : 1));
+  if (!ids.size) return null;
+  const current = currentSprint(base.sprints, tz);
+  if (current && ids.has(current.id)) return current;
+  const open = base.sprints.filter((s) => s.state !== "closed" && ids.has(s.id)).sort((a, b) => ids.get(b.id)! - ids.get(a.id)!);
+  return open[0] ?? null;
 }
 
 // ---------------------------------------------------------------- timeline
@@ -448,7 +484,7 @@ export async function buildTimeline(
 
 // ---------------------------------------------------------------- sprint planning
 
-export async function buildSprint(ctx: ToolContext, args: { sprint?: number | string }): Promise<Built<SprintView>> {
+export async function buildSprint(ctx: ToolContext, args: { sprint?: number | string; project?: number | string }): Promise<Built<SprintView>> {
   const base = await loadBase(ctx);
   const tz = ctx.config.timezone;
   const today = dayIn(tz);
@@ -458,8 +494,11 @@ export async function buildSprint(ctx: ToolContext, args: { sprint?: number | st
 
   const open = await ctx.client.getAllTasks({ filter: "done = false", filter_timezone: tz });
   const sprintIds = new Set(base.sprints.filter((s) => s.state !== "closed").map((s) => s.id));
+  // project: limit the backlog to one project and its sub-projects (the sprint itself stays whole).
+  const backlogProjects = args.project !== undefined && args.project !== "" ? projectTree(base.projects, requireProject(base, args.project).id) : null;
   const backlogAll = open
     .filter((t) => !(t.labels ?? []).some((l) => sprintIds.has(l.id)))
+    .filter((t) => !backlogProjects || backlogProjects.has(t.project_id))
     .map((t) => toCard(t, base.cardCtx))
     .sort((a, b) => b.priority - a.priority || byUrgency(a, b));
 
@@ -469,7 +508,7 @@ export async function buildSprint(ctx: ToolContext, args: { sprint?: number | st
     return {
       view: {
         view: "sprint",
-        ...meta(ctx, base, "vikunja_show_sprint", {}),
+        ...meta(ctx, base, "vikunja_show_sprint", args.project !== undefined && args.project !== "" ? { project: args.project } : {}),
         sprint: null,
         stats: null,
         columns: [],
@@ -492,7 +531,7 @@ export async function buildSprint(ctx: ToolContext, args: { sprint?: number | st
 
   const view: SprintView = {
     view: "sprint",
-    ...meta(ctx, base, "vikunja_show_sprint", { sprint: sprint.id }),
+    ...meta(ctx, base, "vikunja_show_sprint", { sprint: sprint.id, ...(args.project !== undefined && args.project !== "" ? { project: args.project } : {}) }),
     sprint,
     stats,
     columns,
@@ -617,10 +656,11 @@ function groupCards(cards: TaskCard[], groupBy: GroupBy, base: Base, tz: string)
         break;
       }
       case "due": {
-        const d = c.due ? dayIn(tz, new Date(c.due)) : null;
+        const due = deadline(c);
+        const d = due ? dayIn(tz, new Date(due)) : null;
         const weekEnd = addDays(today, 7);
         const [key, title, order] = !d
-          ? ["none", "No due date", 9]
+          ? ["none", "No date", 9]
           : d < today
             ? ["overdue", "Overdue", 0]
             : d === today
