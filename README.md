@@ -56,8 +56,9 @@ Vikunja has no sprints, so this server keeps them in plain Vikunja data you can 
 
 ## Requirements
 
-- Vikunja 2.x (the server uses `/api/v2`) and an API token (Vikunja → Settings → API Tokens).
-  Give the token the groups the tools use: projects, projects_views and projects_views_tasks
+- Vikunja 2.x (the server uses `/api/v2`).
+- With sign-in (OAuth) users need only their Vikunja account. Without it, an API token
+  (Vikunja → Settings → API Tokens). Give the token the groups the tools use: projects, projects_views and projects_views_tasks
   (kanban columns), tasks with its sub-groups (assignees, comments, labels, relations), labels, and projects_users
   (user search). Without the project views groups the boards still work but show only To do / Done.
 - Node.js 20 or newer, or Docker.
@@ -90,20 +91,60 @@ Claude Desktop (`claude_desktop_config.json`):
 }
 ```
 
-### As a remote server (Claude web, ChatGPT, mobile)
+### As a remote server with sign-in (Claude web and desktop, ChatGPT, mobile)
+
+Users add the server as a connector, click **Connect**, sign in to Vikunja on a page served by
+this server, and land back in their assistant. Nobody edits config files or copies tokens.
+
+<p align="center"><img src="docs/screenshots/sign-in.png" width="360" alt="Sign-in page"></p>
 
 ```bash
-cp .env.example .env        # fill in VIKUNJA_URL, VIKUNJA_TOKEN, MCP_AUTH_TOKEN, TIMEZONE
+cp .env.example .env        # set PUBLIC_URL, and VIKUNJA_URL for one Vikunja
 docker compose up -d --build
 ```
 
-The container listens on `127.0.0.1:3000`. Put HTTPS in front of it (Caddy, nginx, Cloudflare Tunnel)
-and connect your client to `https://your-host/mcp`.
+Put HTTPS in front of `127.0.0.1:3000` (Caddy, nginx, Cloudflare Tunnel). Then in Claude:
+Settings → Connectors → Add custom connector → `https://your-host/mcp`. In ChatGPT: Settings →
+Apps & Connectors → Create, same URL, authentication OAuth.
 
-Clients authenticate with `Authorization: Bearer <MCP_AUTH_TOKEN>`. Claude custom connectors accept
-a static header like this. For a client that can only do OAuth or no authentication, set
-`ALLOW_TOKEN_IN_PATH=true` and use `https://your-host/mcp/<MCP_AUTH_TOKEN>` as the URL. Treat that URL
-as a secret, because proxies may log it.
+Two modes:
+
+- **One Vikunja** (`VIKUNJA_URL` set): the page asks only for user name and password. Good for a
+  team or a family on one instance.
+- **Any Vikunja** (`VIKUNJA_URL` empty): the page also asks for the Vikunja address. For a public
+  server that people with their own Vikunja can use. Addresses on private networks are refused
+  unless `VIKUNJA_ALLOW_PRIVATE=true`.
+
+What happens on sign-in:
+
+- The password goes to Vikunja once, to create an API token named `vikunja-mcp-apps (AI assistant)`
+  that is limited to projects, views, tasks, labels and filters and expires after a year. The
+  password is not stored. Users can revoke the token in Vikunja → Settings → API Tokens, which
+  also disconnects the assistant.
+- Accounts with two-factor authentication get a second step for the code.
+- Accounts that sign in through an external provider (OpenID) have no Vikunja password: they paste
+  an API token instead ("Use an API token instead" on the page).
+- The assistant gets its own access token (1 hour) and refresh token (30 days, rotated on each use).
+
+Grants live in `DATA_DIR` (`/data` in the image, a volume in `docker-compose.yml`). Vikunja tokens
+are encrypted with `OAUTH_SECRET`, or with a key generated into `DATA_DIR` on first start; OAuth
+tokens are stored only as hashes. Back up the volume or set `OAUTH_SECRET`, otherwise users sign
+in again after the data is lost.
+
+The server implements what MCP clients expect: protected resource and authorization server
+metadata, dynamic client registration, client ID metadata documents, PKCE (S256 only), resource
+indicators and refresh token rotation.
+
+### As a remote server with one shared token
+
+For a single user and clients that send headers, skip OAuth: leave `PUBLIC_URL` empty (or set
+`OAUTH=off`) and set `VIKUNJA_URL`, `VIKUNJA_TOKEN` and `MCP_AUTH_TOKEN`. Clients send
+`Authorization: Bearer <MCP_AUTH_TOKEN>`; Claude custom connectors accept a static header like this.
+For a client that can only do OAuth or no authentication, set `ALLOW_TOKEN_IN_PATH=true` and use
+`https://your-host/mcp/<MCP_AUTH_TOKEN>` as the URL. Treat that URL as a secret, because proxies may
+log it.
+
+Both can run at once: with OAuth on, a request carrying `MCP_AUTH_TOKEN` uses the shared account.
 
 Without Docker: `npm ci && npm run build && node dist/server/cli.js --http`.
 
@@ -111,14 +152,19 @@ Without Docker: `npm ci && npm run build && node dist/server/cli.js --http`.
 
 | Variable | Default | |
 | --- | --- | --- |
-| `VIKUNJA_URL` | required | Base URL of your Vikunja. A trailing `/api/v1` or `/api/v2` is ignored |
-| `VIKUNJA_TOKEN` | required | Vikunja API token |
-| `TIMEZONE` | system zone | IANA zone for "today", sprint days and date-only input |
-| `MCP_AUTH_TOKEN` | none | Bearer token for HTTP. Leave empty only on a trusted network |
+| `VIKUNJA_URL` | none | Base URL of your Vikunja. A trailing `/api/v1` or `/api/v2` is ignored. Required for stdio and the shared token; with OAuth it fixes the instance |
+| `VIKUNJA_TOKEN` | none | Vikunja API token of the shared account (stdio, or HTTP with `MCP_AUTH_TOKEN`) |
+| `TIMEZONE` | system zone | IANA zone for "today", sprint days and date-only input. With OAuth, a user's own Vikunja timezone wins |
+| `PUBLIC_URL` | none | Public URL of `/mcp`, e.g. `https://mcp.example.com/mcp`. Turns on OAuth sign-in; Claude also derives the views' sandbox domain from it |
+| `OAUTH` | on with `PUBLIC_URL` | `off` keeps the shared token only |
+| `DATA_DIR` | `./data` (`/data` in Docker) | Where OAuth clients, grants and the generated key are stored |
+| `OAUTH_SECRET` | generated key file | Secret for encrypting stored Vikunja tokens |
+| `VIKUNJA_ALLOW_PRIVATE` | `false` | Any-Vikunja mode: allow addresses on private networks |
+| `MCP_AUTH_TOKEN` | none | Bearer token for the shared account over HTTP |
 | `ALLOW_TOKEN_IN_PATH` | `false` | Also accept `/mcp/<token>` |
 | `HOST`, `PORT` | `127.0.0.1`, `3000` | HTTP bind address (`0.0.0.0` in the Docker image) |
 | `ALLOWED_HOSTS` | none | Host header allow-list, against DNS rebinding |
-| `PUBLIC_URL` | none | Public URL of `/mcp`. Claude uses it to derive the views' sandbox domain |
+| `TRUST_PROXY` | private ranges | Express `trust proxy` setting, for client IPs in sign-in rate limits |
 | `UI_DOMAIN` | derived | Set the views' sandbox domain explicitly |
 | `CORS_ORIGINS` | none | Origins allowed to call `/mcp` from a browser, for example MCP Inspector |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error`. Logs go to stderr as JSON |
@@ -130,6 +176,7 @@ npm run dev          # server with reload (stdio by default; add -- --http for H
 npm run dev:ui       # rebuild the view bundle on change
 npm test             # unit tests; RUN_INTEGRATION=1 with VIKUNJA_URL/VIKUNJA_TOKEN adds live API tests
 npm run test:e2e     # views in a real MCP Apps host (AppBridge + Playwright) against Vikunja
+npm run test:oauth   # OAuth flow with the official MCP client; VIKUNJA_URL, VIKUNJA_USER, VIKUNJA_PASSWORD
 npm run seed:demo    # demo projects, sprints and a phased plan in a throwaway Vikunja
 ```
 
