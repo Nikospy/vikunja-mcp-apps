@@ -2,7 +2,7 @@
   "view": "list",
   "vikunjaUrl": "http://localhost:3457",
   "timezone": "Europe/Warsaw",
-  "generatedAt": "2026-12-05T06:32:26.950Z",
+  "generatedAt": "2026-12-05T06:44:24.883Z",
   "source": {
     "tool": "vikunja_show_tasks",
     "args": {

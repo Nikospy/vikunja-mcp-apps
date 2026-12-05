@@ -2,7 +2,7 @@
   "view": "board",
   "vikunjaUrl": "http://localhost:3457",
   "timezone": "Europe/Warsaw",
-  "generatedAt": "2026-12-05T06:32:26.932Z",
+  "generatedAt": "2026-12-05T06:44:24.865Z",
   "source": {
     "tool": "vikunja_show_board",
     "args": {
@@ -252,37 +252,6 @@
           "url": "http://localhost:3457/tasks/17"
         },
         {
-          "id": 16,
-          "title": "Empty states for first run",
-          "identifier": "#16",
-          "projectId": 3,
-          "projectTitle": "Mobile app",
-          "projectColor": "#2563eb",
-          "done": false,
-          "doneAt": null,
-          "priority": 0,
-          "due": "2026-12-08T16:00:00Z",
-          "start": null,
-          "end": null,
-          "percent": 30,
-          "labels": [
-            {
-              "id": 1,
-              "title": "design",
-              "color": "#be185d"
-            }
-          ],
-          "assignees": [],
-          "color": null,
-          "sprintId": 8,
-          "bucketId": 10,
-          "position": 4096,
-          "waitsFor": [],
-          "repeats": false,
-          "hasDescription": false,
-          "url": "http://localhost:3457/tasks/16"
-        },
-        {
           "id": 15,
           "title": "Analytics events for onboarding funnel",
           "identifier": "#15",
@@ -343,6 +312,52 @@
           "repeats": false,
           "hasDescription": false,
           "url": "http://localhost:3457/tasks/14"
+        }
+      ]
+    },
+    {
+      "key": "doing",
+      "title": "Doing",
+      "limit": 0,
+      "isDone": false,
+      "buckets": [
+        {
+          "projectId": 3,
+          "viewId": 16,
+          "bucketId": 11
+        }
+      ],
+      "tasks": [
+        {
+          "id": 16,
+          "title": "Empty states for first run",
+          "identifier": "#16",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 0,
+          "due": "2026-12-08T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 30,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 11,
+          "position": 4096,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/16"
         },
         {
           "id": 13,
@@ -368,7 +383,7 @@
           "assignees": [],
           "color": null,
           "sprintId": 8,
-          "bucketId": 10,
+          "bucketId": 11,
           "position": 32768,
           "waitsFor": [],
           "repeats": false,
@@ -376,20 +391,6 @@
           "url": "http://localhost:3457/tasks/13"
         }
       ]
-    },
-    {
-      "key": "doing",
-      "title": "Doing",
-      "limit": 0,
-      "isDone": false,
-      "buckets": [
-        {
-          "projectId": 3,
-          "viewId": 16,
-          "bucketId": 11
-        }
-      ],
-      "tasks": []
     },
     {
       "key": "done",
@@ -412,7 +413,7 @@
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
           "done": true,
-          "doneAt": "2026-12-05T06:19:37Z",
+          "doneAt": "2026-12-05T06:44:23Z",
           "priority": 0,
           "due": null,
           "start": null,
@@ -443,7 +444,7 @@
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
           "done": true,
-          "doneAt": "2026-12-05T06:19:37Z",
+          "doneAt": "2026-12-05T06:44:23Z",
           "priority": 4,
           "due": null,
           "start": null,
@@ -474,7 +475,7 @@
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
           "done": true,
-          "doneAt": "2026-12-05T06:19:37Z",
+          "doneAt": "2026-12-05T06:44:23Z",
           "priority": 3,
           "due": null,
           "start": null,

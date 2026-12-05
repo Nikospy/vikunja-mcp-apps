@@ -80,8 +80,16 @@ async function main() {
       label_ids: [...(s.labels ?? []).map((l) => labels[l]), ...(s.sprint ? [s.sprint] : [])],
     });
     if (s.done) await client.updateTask(task.id, { done: true });
+    else if (s.percent) await moveToDoing(projectId, task.id);
     return task.id;
   };
+  // Started work goes to the kanban column "Doing" (Vikunja creates To-Do / Doing / Done).
+  async function moveToDoing(projectId: number, taskId: number) {
+    const view = await client.getKanbanView(projectId);
+    if (!view) return;
+    const doing = (await client.getBuckets(projectId, view.id)).find((b) => /doing|in progress/i.test(b.title));
+    if (doing) await client.moveTaskToBucket(projectId, view.id, doing.id, taskId);
+  }
 
   // Website: waterfall phases with dependencies
   const w = {

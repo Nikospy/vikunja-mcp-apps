@@ -33,7 +33,9 @@ for (const file of fixtures) {
       await page.goto(`file://${tmp}`);
       await page.waitForSelector(".app-body", { timeout: 5000 }).catch(() => errors.push(`${name}/${theme}/${width}: did not render`));
       await page.waitForTimeout(150);
-      await page.screenshot({ path: join(out, `${name}-${theme}-${width}.png`), fullPage: true });
+      // Crop to the rendered content (what a host would size the iframe to), capped for long lists.
+      const height = Math.min(await page.evaluate(() => Math.ceil(document.getElementById("root")!.getBoundingClientRect().bottom)), 1400);
+      await page.screenshot({ path: join(out, `${name}-${theme}-${width}.png`), fullPage: true, clip: { x: 0, y: 0, width, height } });
       await page.close();
     }
   }

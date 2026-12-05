@@ -1,0 +1,18 @@
+services:
+  vikunja-mcp:
+    build: .
+    image: vikunja-mcp-apps
+    restart: unless-stopped
+    ports:
+      # Loopback only: put a reverse proxy or tunnel with HTTPS in front.
+      - "127.0.0.1:${MCP_PORT:-3000}:3000"
+    env_file: .env
+    environment:
+      TRANSPORT: http
+      HOST: 0.0.0.0
+      PORT: 3000
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
