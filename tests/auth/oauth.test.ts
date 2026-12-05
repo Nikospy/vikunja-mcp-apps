@@ -13,7 +13,7 @@ import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client, type OAuthClientProvider, StreamableHTTPClientTransport, UnauthorizedError } from "@modelcontextprotocol/client";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, onTestFinished } from "vitest";
 
 const RUN = process.env.RUN_OAUTH === "1";
 const VK = (process.env.VIKUNJA_URL ?? "").replace(/\/+$/, "");
@@ -378,4 +378,31 @@ describe.skipIf(!RUN)("OAuth sign-in to Vikunja", () => {
     // The old session belonged to the replaced grant.
     expect((await mcpStatus(SINGLE, String(t.body.access_token))).status).toBe(401);
   }, 60_000);
+
+  it("a real browser can submit the sign-in form and lands on the redirect with a code", async () => {
+    const { chromium } = await import("playwright");
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage();
+      let landed = "";
+      // Playwright does not route the target of a redirect, so the callback gets a real listener.
+      const callback = createServer((req, res) => {
+        landed = `http://127.0.0.1:47123${req.url}`;
+        res.end("ok");
+      });
+      await new Promise<void>((r) => callback.listen(47123, "127.0.0.1", () => r()));
+      onTestFinished(() => void callback.close());
+      const { body: client } = await register(SINGLE);
+      await page.goto(authorizeUrl(SINGLE, client.client_id, pkce().challenge).toString());
+      await page.fill('input[name="username"]', USER);
+      await page.fill('input[name="password"]', PASSWORD);
+      await page.click('button[value="approve"]');
+      await page.waitForURL(`${REDIRECT}**`, { timeout: 10_000 }).catch(async (e) => {
+        throw new Error(`stayed on ${page.url()}: ${(await page.textContent("body"))?.slice(0, 300)} (${e.message.slice(0, 80)})`);
+      });
+      expect(new URL(landed).searchParams.get("code")).toBeTruthy();
+    } finally {
+      await browser.close();
+    }
+  }, 30_000);
 });

@@ -29,8 +29,11 @@ h1{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
 p{margin:0}
 .lead{color:var(--text-2);margin-bottom:24px}
 .lead strong{color:var(--text);font-weight:600}
-.instance{display:flex;justify-content:space-between;gap:16px;padding:12px 0;margin-bottom:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--text-2)}
-.instance span:last-child{color:var(--text);overflow-wrap:anywhere;text-align:right}
+.meta{margin:0 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px}
+.meta div{display:flex;justify-content:space-between;gap:16px;padding:12px 0}
+.meta div+div{border-top:1px solid var(--line)}
+.meta dt{color:var(--text-2)}
+.meta dd{margin:0;color:var(--text);overflow-wrap:anywhere;text-align:right}
 form{display:grid;gap:16px}
 label{display:grid;gap:4px;font-size:13px;color:var(--text-2)}
 input{font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
@@ -51,9 +54,14 @@ export function renderSignIn(p: PageInput): string {
   const instanceField = (id: string) =>
     p.fixedInstance
       ? ""
-      : `<label for="${id}">Vikunja address<input id="${id}" name="instance" type="text" inputmode="url" autocomplete="url" placeholder="vikunja.example.com" value="${esc(p.instance)}" required></label>`;
+      : `<label for="${id}">Vikunja address<input id="${id}" name="instance" type="text" inputmode="url" autocomplete="url" placeholder="vikunja.example.com" value="${esc(p.instance)}" required${id === "instance" && focus === "instance" ? " autofocus" : ""}></label>`;
   const hidden = `<input type="hidden" name="pending" value="${esc(p.pendingId)}">`;
-  const host = p.fixedInstance ? new URL(p.fixedInstance).host : "";
+  const instanceUrl = p.fixedInstance || (p.needTotp ? p.instance : "");
+  const meta: [string, string][] = [];
+  if (instanceUrl) meta.push(["Vikunja", new URL(instanceUrl).host]);
+  if (p.needTotp) meta.push(["Account", p.username]);
+  // Focus the first field that still needs typing.
+  const focus = !p.fixedInstance && !p.instance ? "instance" : p.username ? "password" : "username";
 
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -61,17 +69,17 @@ export function renderSignIn(p: PageInput): string {
 <body><main>
 <h1>Connect to Vikunja</h1>
 <p class="lead"><strong>${esc(p.clientName)}</strong> asks to read and change your tasks. After you sign in you return to <strong>${esc(p.redirectHost)}</strong>.</p>
-${p.fixedInstance ? `<p class="instance"><span>Vikunja</span><span>${esc(host)}</span></p>` : ""}
+${meta.length ? `<dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
 ${p.error ? `<p class="error" role="alert">${esc(p.error)}</p>` : ""}
 <form method="post" action="authorize">
 ${hidden}<input type="hidden" name="method" value="${p.needTotp ? "totp" : "password"}">
 ${p.needTotp ? "" : instanceField("instance")}
 ${
   p.needTotp
-    ? `<p class="instance"><span>Signed in as</span><span>${esc(p.username)}</span></p>
-<label for="totp">Two-factor code<input id="totp" name="totp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" required autofocus></label>`
-    : `<label for="username">User name or email<input id="username" name="username" type="text" autocomplete="username" value="${esc(p.username)}" required autofocus></label>
-<label for="password">Password<input id="password" name="password" type="password" autocomplete="current-password" required></label>`
+    ? `<label for="totp">Two-factor code<input id="totp" name="totp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" aria-describedby="totp-hint" required autofocus></label>
+<p class="hint" id="totp-hint">The 6-digit code from your authenticator app.</p>`
+    : `<label for="username">User name or email<input id="username" name="username" type="text" autocomplete="username" value="${esc(p.username)}" required${focus === "username" ? " autofocus" : ""}></label>
+<label for="password">Password<input id="password" name="password" type="password" autocomplete="current-password" required${focus === "password" ? " autofocus" : ""}></label>`
 }
 <div class="actions"><button class="primary" type="submit" name="action" value="approve">Connect</button><button class="quiet" type="submit" name="action" value="deny" formnovalidate>Cancel</button></div>
 </form>

@@ -356,7 +356,9 @@ export function createOAuth(opts: OAuthOptions) {
         "Content-Type": "text/html; charset=utf-8",
         "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; form-action 'self'${target}; frame-ancestors 'none'; base-uri 'none'`,
         "X-Frame-Options": "DENY",
-        "Referrer-Policy": "no-referrer",
+        // same-origin, not no-referrer: with no-referrer browsers send "Origin: null" on the form post,
+        // which the SDK's DNS-rebinding check rejects. Nothing leaks to the client's redirect target.
+        "Referrer-Policy": "same-origin",
         "Cache-Control": "no-store",
       })
       .send(html);
@@ -366,7 +368,7 @@ export function createOAuth(opts: OAuthOptions) {
     return renderSignIn({
       pendingId: id,
       fixedInstance: opts.fixedInstance,
-      instance: extra.instance ?? "",
+      instance: p.totp?.instance ?? extra.instance ?? "",
       clientName: p.client.client_name || new URL(p.redirectUri).host,
       redirectHost: new URL(p.redirectUri).protocol.startsWith("http") ? new URL(p.redirectUri).host : new URL(p.redirectUri).protocol.replace(/:$/, " app"),
       username: p.totp?.username ?? extra.username ?? "",
