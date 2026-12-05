@@ -26,6 +26,26 @@ export async function startHttp(ctx: ToolContext) {
     ...(config.allowedHosts.length ? { allowedHosts: config.allowedHosts } : {}),
   });
 
+  // CORS for browser-based clients (MCP Inspector, web hosts). Off unless CORS_ORIGINS is set.
+  const corsOrigins = (process.env.CORS_ORIGINS ?? "").split(",").map((o) => o.trim()).filter(Boolean);
+  if (corsOrigins.length) {
+    app.use((req: Request, res: Response, next: NextFunction) => {
+      const origin = req.headers.origin;
+      if (origin && (corsOrigins.includes("*") || corsOrigins.includes(origin))) {
+        res.setHeader("Access-Control-Allow-Origin", corsOrigins.includes("*") ? "*" : origin);
+        res.setHeader("Vary", "Origin");
+        res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID");
+        res.setHeader("Access-Control-Expose-Headers", "Mcp-Session-Id, Mcp-Protocol-Version");
+      }
+      if (req.method === "OPTIONS") {
+        res.status(204).end();
+        return;
+      }
+      next();
+    });
+  }
+
   app.get("/health", (_req: Request, res: Response) => {
     res.json({ status: "ok", name: "vikunja-mcp-apps", version: VERSION });
   });

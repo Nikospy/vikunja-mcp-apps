@@ -2,7 +2,7 @@
   "view": "list",
   "vikunjaUrl": "http://localhost:3457",
   "timezone": "Europe/Warsaw",
-  "generatedAt": "2026-12-05T06:19:55.891Z",
+  "generatedAt": "2026-12-05T06:32:26.950Z",
   "source": {
     "tool": "vikunja_show_tasks",
     "args": {
@@ -55,7 +55,7 @@
         {
           "id": 17,
           "title": "Fix keyboard covering input on iOS",
-          "identifier": "#8",
+          "identifier": "#17",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -86,7 +86,7 @@
         {
           "id": 28,
           "title": "Renew TLS certificates",
-          "identifier": "#1",
+          "identifier": "#28",
           "projectId": 5,
           "projectTitle": "Operations",
           "projectColor": "#7c3aed",
@@ -151,7 +151,7 @@
         {
           "id": 30,
           "title": "Rotate API keys",
-          "identifier": "#3",
+          "identifier": "#30",
           "projectId": 5,
           "projectTitle": "Operations",
           "projectColor": "#7c3aed",
@@ -176,7 +176,7 @@
         {
           "id": 13,
           "title": "Onboarding checklist component",
-          "identifier": "#4",
+          "identifier": "#13",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -207,7 +207,7 @@
         {
           "id": 29,
           "title": "Quarterly backup restore test",
-          "identifier": "#2",
+          "identifier": "#29",
           "projectId": 5,
           "projectTitle": "Operations",
           "projectColor": "#7c3aed",
@@ -232,7 +232,7 @@
         {
           "id": 24,
           "title": "Launch announcement post",
-          "identifier": "#1",
+          "identifier": "#24",
           "projectId": 4,
           "projectTitle": "Marketing",
           "projectColor": "#ca8a04",
@@ -329,7 +329,7 @@
         {
           "id": 18,
           "title": "Offline queue for writes",
-          "identifier": "#9",
+          "identifier": "#18",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -367,7 +367,7 @@
         {
           "id": 27,
           "title": "Refresh pricing page screenshots",
-          "identifier": "#4",
+          "identifier": "#27",
           "projectId": 4,
           "projectTitle": "Marketing",
           "projectColor": "#ca8a04",
@@ -398,7 +398,7 @@
         {
           "id": 25,
           "title": "Newsletter: December issue",
-          "identifier": "#2",
+          "identifier": "#25",
           "projectId": 4,
           "projectTitle": "Marketing",
           "projectColor": "#ca8a04",
@@ -429,7 +429,7 @@
         {
           "id": 14,
           "title": "Push notification permission prompt",
-          "identifier": "#5",
+          "identifier": "#14",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -460,7 +460,7 @@
         {
           "id": 15,
           "title": "Analytics events for onboarding funnel",
-          "identifier": "#6",
+          "identifier": "#15",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -525,7 +525,7 @@
         {
           "id": 21,
           "title": "Tablet layout",
-          "identifier": "#12",
+          "identifier": "#21",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -556,7 +556,7 @@
         {
           "id": 22,
           "title": "Crash reporting dashboard",
-          "identifier": "#13",
+          "identifier": "#22",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -594,7 +594,7 @@
         {
           "id": 20,
           "title": "Dark mode polish",
-          "identifier": "#11",
+          "identifier": "#20",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -625,7 +625,7 @@
         {
           "id": 23,
           "title": "Localize to German and Polish",
-          "identifier": "#14",
+          "identifier": "#23",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -663,7 +663,7 @@
         {
           "id": 16,
           "title": "Empty states for first run",
-          "identifier": "#7",
+          "identifier": "#16",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -694,7 +694,7 @@
         {
           "id": 26,
           "title": "Customer story with Acme",
-          "identifier": "#3",
+          "identifier": "#26",
           "projectId": 4,
           "projectTitle": "Marketing",
           "projectColor": "#ca8a04",
@@ -725,7 +725,7 @@
         {
           "id": 31,
           "title": "Update on-call rotation",
-          "identifier": "#4",
+          "identifier": "#31",
           "projectId": 5,
           "projectTitle": "Operations",
           "projectColor": "#7c3aed",
@@ -812,7 +812,7 @@
         {
           "id": 19,
           "title": "Conflict resolution UI",
-          "identifier": "#10",
+          "identifier": "#19",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",

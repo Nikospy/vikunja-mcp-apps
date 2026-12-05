@@ -2,7 +2,7 @@
   "view": "board",
   "vikunjaUrl": "http://localhost:3457",
   "timezone": "Europe/Warsaw",
-  "generatedAt": "2026-12-05T06:19:55.871Z",
+  "generatedAt": "2026-12-05T06:32:26.929Z",
   "source": {
     "tool": "vikunja_show_board",
     "args": {
@@ -31,7 +31,7 @@
         {
           "id": 17,
           "title": "Fix keyboard covering input on iOS",
-          "identifier": "#8",
+          "identifier": "#17",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -62,7 +62,7 @@
         {
           "id": 16,
           "title": "Empty states for first run",
-          "identifier": "#7",
+          "identifier": "#16",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -93,7 +93,7 @@
         {
           "id": 15,
           "title": "Analytics events for onboarding funnel",
-          "identifier": "#6",
+          "identifier": "#15",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -124,7 +124,7 @@
         {
           "id": 14,
           "title": "Push notification permission prompt",
-          "identifier": "#5",
+          "identifier": "#14",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -155,7 +155,7 @@
         {
           "id": 13,
           "title": "Onboarding checklist component",
-          "identifier": "#4",
+          "identifier": "#13",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -215,7 +215,7 @@
         {
           "id": 12,
           "title": "Sign up with email and magic link",
-          "identifier": "#3",
+          "identifier": "#12",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",

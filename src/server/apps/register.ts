@@ -19,8 +19,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 
 /** The bundled single-file UI. Built by `npm run build:ui` into dist/ui/app.html. */
 export function loadUiHtml(): string {
-  const candidates = [resolve(here, "../../ui/app.html"), resolve(here, "../../../dist/ui/app.html")];
-  for (const file of candidates) if (existsSync(file)) return readFileSync(file, "utf8");
+  // Same relative path from src/server/apps (tsx) and dist/server/apps (built or installed package).
+  // Never src/ui/app.html: that is the unbuilt Vite entry.
+  const file = resolve(here, "../../../dist/ui/app.html");
+  if (existsSync(file)) return readFileSync(file, "utf8");
   return `<!doctype html><html><body style="font-family:system-ui;padding:16px">The view bundle is missing. Run <code>npm run build:ui</code>.</body></html>`;
 }
 

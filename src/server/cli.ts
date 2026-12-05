@@ -32,6 +32,7 @@ Environment:
   HOST, PORT        HTTP bind address (default 127.0.0.1:3000)
   ALLOWED_HOSTS     Comma-separated Host header allow-list for HTTP
   PUBLIC_URL        Public URL of /mcp, used for the Claude view domain
+  CORS_ORIGINS      Comma-separated origins allowed to call /mcp from a browser (* = any)
   LOG_LEVEL         debug | info | warn | error
 `);
     return;

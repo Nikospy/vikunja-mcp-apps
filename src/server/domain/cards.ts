@@ -25,7 +25,8 @@ export function toCard(task: VTask, ctx: CardContext): TaskCard {
   return {
     id: task.id,
     title: task.title,
-    identifier: task.identifier || `#${task.index ?? task.id}`,
+    // The global id, not the per-project index: it is what the tools and the chat use.
+    identifier: `#${task.id}`,
     projectId: task.project_id,
     projectTitle: project?.title ?? `Project ${task.project_id}`,
     projectColor: color(project?.hex_color),

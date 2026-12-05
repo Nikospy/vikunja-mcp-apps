@@ -2,7 +2,7 @@
   "view": "board",
   "vikunjaUrl": "http://localhost:3457",
   "timezone": "Europe/Warsaw",
-  "generatedAt": "2026-12-05T06:19:55.874Z",
+  "generatedAt": "2026-12-05T06:32:26.932Z",
   "source": {
     "tool": "vikunja_show_board",
     "args": {
@@ -32,7 +32,7 @@
         {
           "id": 23,
           "title": "Localize to German and Polish",
-          "identifier": "#14",
+          "identifier": "#23",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -63,7 +63,7 @@
         {
           "id": 22,
           "title": "Crash reporting dashboard",
-          "identifier": "#13",
+          "identifier": "#22",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -94,7 +94,7 @@
         {
           "id": 21,
           "title": "Tablet layout",
-          "identifier": "#12",
+          "identifier": "#21",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -125,7 +125,7 @@
         {
           "id": 20,
           "title": "Dark mode polish",
-          "identifier": "#11",
+          "identifier": "#20",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -156,7 +156,7 @@
         {
           "id": 19,
           "title": "Conflict resolution UI",
-          "identifier": "#10",
+          "identifier": "#19",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -192,7 +192,7 @@
         {
           "id": 18,
           "title": "Offline queue for writes",
-          "identifier": "#9",
+          "identifier": "#18",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -223,7 +223,7 @@
         {
           "id": 17,
           "title": "Fix keyboard covering input on iOS",
-          "identifier": "#8",
+          "identifier": "#17",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -254,7 +254,7 @@
         {
           "id": 16,
           "title": "Empty states for first run",
-          "identifier": "#7",
+          "identifier": "#16",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -285,7 +285,7 @@
         {
           "id": 15,
           "title": "Analytics events for onboarding funnel",
-          "identifier": "#6",
+          "identifier": "#15",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -316,7 +316,7 @@
         {
           "id": 14,
           "title": "Push notification permission prompt",
-          "identifier": "#5",
+          "identifier": "#14",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -347,7 +347,7 @@
         {
           "id": 13,
           "title": "Onboarding checklist component",
-          "identifier": "#4",
+          "identifier": "#13",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -407,7 +407,7 @@
         {
           "id": 10,
           "title": "Welcome screens",
-          "identifier": "#1",
+          "identifier": "#10",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -438,7 +438,7 @@
         {
           "id": 11,
           "title": "Fix crash on Android 13 camera",
-          "identifier": "#2",
+          "identifier": "#11",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
@@ -469,7 +469,7 @@
         {
           "id": 12,
           "title": "Sign up with email and magic link",
-          "identifier": "#3",
+          "identifier": "#12",
           "projectId": 3,
           "projectTitle": "Mobile app",
           "projectColor": "#2563eb",
