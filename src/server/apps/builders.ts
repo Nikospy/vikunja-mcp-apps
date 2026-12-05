@@ -20,7 +20,8 @@ import type { ToolContext } from "../context.js";
 import { cardLine, toCard } from "../domain/cards.js";
 import { addDays, dayIn, startOfWeek } from "../domain/dates.js";
 import { currentSprint, nextSprintName, resolveSprint, sprintStats } from "../domain/sprints.js";
-import type { VTask } from "../vikunja/types.js";
+import { VikunjaError } from "../vikunja/client.js";
+import type { VProjectView, VTask } from "../vikunja/types.js";
 import { type Base, loadBase, projectNames, projectTree, realProjects, resolveProject } from "./data.js";
 
 export interface Built<T> {
@@ -171,6 +172,21 @@ const DONE_KEY = "done";
  * become one column, and every project's done bucket joins one Done column.
  * Projects without a kanban view fall back to To do / Done by the done flag.
  */
+/** 401/403 on views and buckets: the API token was created without those permissions. */
+const isDenied = (err: unknown) => err instanceof VikunjaError && (err.status === 401 || err.status === 403);
+const DENIED_NOTE =
+  "The Vikunja API token cannot read kanban views, so tasks are shown as To do / Done. For the real columns, create a token that also has the project views and buckets permissions.";
+
+/** The project's kanban view, or undefined when it has none or the token may not read views. */
+async function kanbanView(ctx: ToolContext, projectId: number): Promise<{ view?: VProjectView; denied: boolean }> {
+  try {
+    return { view: await ctx.client.getKanbanView(projectId), denied: false };
+  } catch (err) {
+    if (isDenied(err)) return { denied: true };
+    throw err;
+  }
+}
+
 export async function mergedColumns(
   ctx: ToolContext,
   base: Base,
@@ -185,20 +201,25 @@ export async function mergedColumns(
 
   const results = await Promise.all(
     projectIds.map(async (pid) => {
-      const view = await ctx.client.getKanbanView(pid);
-      if (!view) return { pid, view: undefined, buckets: [] };
-      const buckets = await ctx.client.getBucketsWithTasks(pid, view.id, filter ? { filter, filter_timezone: ctx.config.timezone } : {});
-      return { pid, view, buckets };
+      const { view, denied } = await kanbanView(ctx, pid);
+      if (!view) return { pid, view: undefined, buckets: [], denied };
+      try {
+        const buckets = await ctx.client.getBucketsWithTasks(pid, view.id, filter ? { filter, filter_timezone: ctx.config.timezone } : {});
+        return { pid, view, buckets, denied: false };
+      } catch (err) {
+        if (isDenied(err)) return { pid, view: undefined, buckets: [], denied: true };
+        throw err;
+      }
     }),
   );
 
-  for (const { pid, view, buckets } of results) {
+  let deniedAny = false;
+  for (const { pid, view, buckets, denied } of results) {
     if (!view) {
-      notes.push(`${base.projectMap.get(pid)?.title ?? pid} has no kanban view; its tasks are placed by done/not done.`);
-      if (filter) {
-        const tasks = await ctx.client.getAllTasks({ project_id: pid, filter, filter_timezone: ctx.config.timezone });
-        fallback.push(...tasks.map((t) => toCard(t, base.cardCtx)));
-      }
+      if (denied) deniedAny = true;
+      else notes.push(`${base.projectMap.get(pid)?.title ?? pid} has no kanban view; its tasks are placed by done/not done.`);
+      const tasks = await ctx.client.getAllTasks({ project_id: pid, ...(filter ? { filter } : {}), filter_timezone: ctx.config.timezone });
+      fallback.push(...tasks.map((t) => toCard(t, base.cardCtx)));
       continue;
     }
     const sorted = [...buckets].sort((a, b) => a.position - b.position);
@@ -217,6 +238,7 @@ export async function mergedColumns(
     });
   }
 
+  if (deniedAny) notes.push(DENIED_NOTE);
   if (fallback.length) {
     const todo = columns.get("todo") ?? { key: "todo", title: "To do", limit: 0, isDone: false, buckets: [], tasks: [], rank: [0] };
     const done = columns.get(DONE_KEY) ?? { key: DONE_KEY, title: "Done", limit: 0, isDone: true, buckets: [], tasks: [], rank: [1e6] };
@@ -240,9 +262,10 @@ export async function mergedColumns(
 
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 
-function boardSummary(title: string, columns: BoardColumn[]): string {
+function boardSummary(title: string, columns: BoardColumn[], notes: string[] = []): string {
   const lines = columns.map((c) => `${c.title} (${c.tasks.length}):\n${list(c.isDone ? [] : c.tasks, 10)}`);
-  return `${title}\n\n${lines.join("\n\n")}\n\nThe user sees this as an interactive kanban board and can drag cards between columns.`;
+  const noteText = notes.length ? `\n\nNotes: ${notes.join(" ")}` : "";
+  return `${title}\n\n${lines.join("\n\n")}${noteText}\n\nThe user sees this as an interactive kanban board and can drag cards between columns.`;
 }
 
 export async function buildBoard(
@@ -254,12 +277,8 @@ export async function buildBoard(
 
   if (args.project !== undefined && args.project !== "") {
     const project = requireProject(base, args.project);
-    const view = await ctx.client.getKanbanView(project.id);
-    if (!view) {
-      throw new ViewInputError(`Project "${project.title}" has no kanban view.`, [
-        "Create one in Vikunja (project → views), or use vikunja_show_tasks with group_by=status.",
-      ]);
-    }
+    // Without a readable kanban view the board falls back to To do / Done (see mergedColumns).
+    const { view } = await kanbanView(ctx, project.id);
     const { columns, notes } = await mergedColumns(ctx, base, [project.id], args.filter);
     const title = project.title;
     return {
@@ -267,12 +286,12 @@ export async function buildBoard(
         view: "board",
         ...meta(ctx, base, "vikunja_show_board", { project: project.id, ...(args.filter ? { filter: args.filter } : {}) }),
         title,
-        scope: { kind: "project", projectId: project.id, viewId: view.id },
+        scope: { kind: "project", projectId: project.id, viewId: view?.id ?? 0 },
         columns,
         sprint: null,
         notes,
       },
-      summary: boardSummary(`Board of project "${title}" (id ${project.id}).`, columns),
+      summary: boardSummary(`Board of project "${title}" (id ${project.id}).`, columns, notes),
     };
   }
 
@@ -293,7 +312,7 @@ export async function buildBoard(
         sprint: null,
         notes,
       },
-      summary: boardSummary(`Board of all open work across ${projectIds.length} project(s); there is no current sprint.`, columns),
+      summary: boardSummary(`Board of all open work across ${projectIds.length} project(s); there is no current sprint.`, columns, notes),
     };
   }
 
@@ -313,7 +332,7 @@ export async function buildBoard(
         sprint,
         notes,
       },
-      summary: boardSummary(`Board of ${sprint.name} (sprint id ${sprint.id}, ${sprint.start} → ${sprint.end}).`, columns),
+      summary: boardSummary(`Board of ${sprint.name} (sprint id ${sprint.id}, ${sprint.start} → ${sprint.end}).`, columns, notes),
     };
   }
 
@@ -331,7 +350,7 @@ export async function buildBoard(
       sprint: null,
       notes,
     },
-    summary: boardSummary(`Board for filter "${filter}".`, columns),
+    summary: boardSummary(`Board for filter "${filter}".`, columns, notes),
   };
 }
 

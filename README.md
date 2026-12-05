@@ -57,6 +57,9 @@ Vikunja has no sprints, so this server keeps them in plain Vikunja data you can 
 ## Requirements
 
 - Vikunja 2.x (the server uses `/api/v2`) and an API token (Vikunja → Settings → API Tokens).
+  Give the token the groups the tools use: projects, projects_views and projects_views_tasks
+  (kanban columns), tasks with its sub-groups (assignees, comments, labels, relations), labels, and projects_users
+  (user search). Without the project views groups the boards still work but show only To do / Done.
 - Node.js 20 or newer, or Docker.
 
 ## Run it
