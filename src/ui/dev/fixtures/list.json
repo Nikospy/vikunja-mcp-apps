@@ -1,0 +1,853 @@
+{
+  "view": "list",
+  "vikunjaUrl": "http://localhost:3457",
+  "timezone": "Europe/Warsaw",
+  "generatedAt": "2026-12-05T06:19:55.891Z",
+  "source": {
+    "tool": "vikunja_show_tasks",
+    "args": {
+      "group_by": "priority"
+    }
+  },
+  "title": "Tasks",
+  "groupBy": "priority",
+  "groups": [
+    {
+      "key": "pr5",
+      "title": "Do now",
+      "color": null,
+      "tasks": [
+        {
+          "id": 9,
+          "title": "Launch",
+          "identifier": "#9",
+          "projectId": 2,
+          "projectTitle": "Website relaunch",
+          "projectColor": "#0d9488",
+          "done": false,
+          "doneAt": null,
+          "priority": 5,
+          "due": "2027-01-10T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [
+            7,
+            8
+          ],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/9"
+        }
+      ]
+    },
+    {
+      "key": "pr4",
+      "title": "Urgent",
+      "color": null,
+      "tasks": [
+        {
+          "id": 17,
+          "title": "Fix keyboard covering input on iOS",
+          "identifier": "#8",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 4,
+          "due": "2026-12-04T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 4,
+              "title": "bug",
+              "color": "#dc2626"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/17"
+        },
+        {
+          "id": 28,
+          "title": "Renew TLS certificates",
+          "identifier": "#1",
+          "projectId": 5,
+          "projectTitle": "Operations",
+          "projectColor": "#7c3aed",
+          "done": false,
+          "doneAt": null,
+          "priority": 4,
+          "due": "2026-12-05T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/28"
+        },
+        {
+          "id": 8,
+          "title": "QA and accessibility audit",
+          "identifier": "#8",
+          "projectId": 2,
+          "projectTitle": "Website relaunch",
+          "projectColor": "#0d9488",
+          "done": false,
+          "doneAt": null,
+          "priority": 4,
+          "due": null,
+          "start": "2027-01-03T08:00:00Z",
+          "end": "2027-01-09T16:00:00Z",
+          "percent": 0,
+          "labels": [
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [
+            6
+          ],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/8"
+        }
+      ]
+    },
+    {
+      "key": "pr3",
+      "title": "High",
+      "color": null,
+      "tasks": [
+        {
+          "id": 30,
+          "title": "Rotate API keys",
+          "identifier": "#3",
+          "projectId": 5,
+          "projectTitle": "Operations",
+          "projectColor": "#7c3aed",
+          "done": false,
+          "doneAt": null,
+          "priority": 3,
+          "due": "2026-12-02T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/30"
+        },
+        {
+          "id": 13,
+          "title": "Onboarding checklist component",
+          "identifier": "#4",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 3,
+          "due": "2026-12-07T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 60,
+          "labels": [
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/13"
+        },
+        {
+          "id": 29,
+          "title": "Quarterly backup restore test",
+          "identifier": "#2",
+          "projectId": 5,
+          "projectTitle": "Operations",
+          "projectColor": "#7c3aed",
+          "done": false,
+          "doneAt": null,
+          "priority": 3,
+          "due": "2026-12-10T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/29"
+        },
+        {
+          "id": 24,
+          "title": "Launch announcement post",
+          "identifier": "#1",
+          "projectId": 4,
+          "projectTitle": "Marketing",
+          "projectColor": "#ca8a04",
+          "done": false,
+          "doneAt": null,
+          "priority": 3,
+          "due": "2027-01-10T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 6,
+              "title": "content",
+              "color": "#ca8a04"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/24"
+        },
+        {
+          "id": 3,
+          "title": "Wireframes for key pages",
+          "identifier": "#3",
+          "projectId": 2,
+          "projectTitle": "Website relaunch",
+          "projectColor": "#0d9488",
+          "done": false,
+          "doneAt": null,
+          "priority": 3,
+          "due": null,
+          "start": "2026-11-29T08:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "percent": 70,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [
+            2
+          ],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/3"
+        },
+        {
+          "id": 4,
+          "title": "Visual design system",
+          "identifier": "#4",
+          "projectId": 2,
+          "projectTitle": "Website relaunch",
+          "projectColor": "#0d9488",
+          "done": false,
+          "doneAt": null,
+          "priority": 3,
+          "due": null,
+          "start": "2026-12-07T08:00:00Z",
+          "end": "2026-12-19T16:00:00Z",
+          "percent": 0,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [
+            3
+          ],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/4"
+        },
+        {
+          "id": 18,
+          "title": "Offline queue for writes",
+          "identifier": "#9",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 3,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 3,
+              "title": "backend",
+              "color": "#0d9488"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 9,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/18"
+        }
+      ]
+    },
+    {
+      "key": "pr2",
+      "title": "Medium",
+      "color": null,
+      "tasks": [
+        {
+          "id": 27,
+          "title": "Refresh pricing page screenshots",
+          "identifier": "#4",
+          "projectId": 4,
+          "projectTitle": "Marketing",
+          "projectColor": "#ca8a04",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": "2026-12-03T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/27"
+        },
+        {
+          "id": 25,
+          "title": "Newsletter: December issue",
+          "identifier": "#2",
+          "projectId": 4,
+          "projectTitle": "Marketing",
+          "projectColor": "#ca8a04",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": "2026-12-06T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 50,
+          "labels": [
+            {
+              "id": 6,
+              "title": "content",
+              "color": "#ca8a04"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/25"
+        },
+        {
+          "id": 14,
+          "title": "Push notification permission prompt",
+          "identifier": "#5",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": "2026-12-09T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/14"
+        },
+        {
+          "id": 15,
+          "title": "Analytics events for onboarding funnel",
+          "identifier": "#6",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": "2026-12-11T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 3,
+              "title": "backend",
+              "color": "#0d9488"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/15"
+        },
+        {
+          "id": 6,
+          "title": "Build pages in CMS",
+          "identifier": "#6",
+          "projectId": 2,
+          "projectTitle": "Website relaunch",
+          "projectColor": "#0d9488",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": null,
+          "start": "2026-12-18T08:00:00Z",
+          "end": "2027-01-04T16:00:00Z",
+          "percent": 0,
+          "labels": [
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [
+            4,
+            5
+          ],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/6"
+        },
+        {
+          "id": 21,
+          "title": "Tablet layout",
+          "identifier": "#12",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/21"
+        },
+        {
+          "id": 22,
+          "title": "Crash reporting dashboard",
+          "identifier": "#13",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 3,
+              "title": "backend",
+              "color": "#0d9488"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/22"
+        }
+      ]
+    },
+    {
+      "key": "pr1",
+      "title": "Low",
+      "color": null,
+      "tasks": [
+        {
+          "id": 20,
+          "title": "Dark mode polish",
+          "identifier": "#11",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 1,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/20"
+        },
+        {
+          "id": 23,
+          "title": "Localize to German and Polish",
+          "identifier": "#14",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 1,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 6,
+              "title": "content",
+              "color": "#ca8a04"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/23"
+        }
+      ]
+    },
+    {
+      "key": "pr0",
+      "title": "None",
+      "color": null,
+      "tasks": [
+        {
+          "id": 16,
+          "title": "Empty states for first run",
+          "identifier": "#7",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 0,
+          "due": "2026-12-08T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 30,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/16"
+        },
+        {
+          "id": 26,
+          "title": "Customer story with Acme",
+          "identifier": "#3",
+          "projectId": 4,
+          "projectTitle": "Marketing",
+          "projectColor": "#ca8a04",
+          "done": false,
+          "doneAt": null,
+          "priority": 0,
+          "due": "2026-12-15T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 6,
+              "title": "content",
+              "color": "#ca8a04"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/26"
+        },
+        {
+          "id": 31,
+          "title": "Update on-call rotation",
+          "identifier": "#4",
+          "projectId": 5,
+          "projectTitle": "Operations",
+          "projectColor": "#7c3aed",
+          "done": false,
+          "doneAt": null,
+          "priority": 0,
+          "due": "2026-12-17T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/31"
+        },
+        {
+          "id": 5,
+          "title": "Write page copy",
+          "identifier": "#5",
+          "projectId": 2,
+          "projectTitle": "Website relaunch",
+          "projectColor": "#0d9488",
+          "done": false,
+          "doneAt": null,
+          "priority": 0,
+          "due": null,
+          "start": "2026-12-05T08:00:00Z",
+          "end": "2026-12-17T16:00:00Z",
+          "percent": 20,
+          "labels": [
+            {
+              "id": 6,
+              "title": "content",
+              "color": "#ca8a04"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/5"
+        },
+        {
+          "id": 7,
+          "title": "SEO redirects map",
+          "identifier": "#7",
+          "projectId": 2,
+          "projectTitle": "Website relaunch",
+          "projectColor": "#0d9488",
+          "done": false,
+          "doneAt": null,
+          "priority": 0,
+          "due": null,
+          "start": "2026-12-27T08:00:00Z",
+          "end": "2027-01-02T16:00:00Z",
+          "percent": 0,
+          "labels": [
+            {
+              "id": 3,
+              "title": "backend",
+              "color": "#0d9488"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/7"
+        },
+        {
+          "id": 19,
+          "title": "Conflict resolution UI",
+          "identifier": "#10",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 0,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            },
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 9,
+          "bucketId": null,
+          "position": 0,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/19"
+        }
+      ]
+    }
+  ],
+  "total": 26,
+  "truncated": false
+}

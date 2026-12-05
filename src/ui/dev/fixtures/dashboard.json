@@ -1,0 +1,555 @@
+{
+  "view": "dashboard",
+  "vikunjaUrl": "http://localhost:3457",
+  "timezone": "Europe/Warsaw",
+  "generatedAt": "2026-12-05T06:19:55.864Z",
+  "source": {
+    "tool": "vikunja_show_dashboard",
+    "args": {}
+  },
+  "counts": {
+    "overdue": 3,
+    "today": 1,
+    "week": 6,
+    "inProgress": 5,
+    "doneWeek": 5,
+    "open": 26
+  },
+  "overdue": [
+    {
+      "id": 30,
+      "title": "Rotate API keys",
+      "identifier": "#3",
+      "projectId": 5,
+      "projectTitle": "Operations",
+      "projectColor": "#7c3aed",
+      "done": false,
+      "doneAt": null,
+      "priority": 3,
+      "due": "2026-12-02T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 0,
+      "labels": [],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/30"
+    },
+    {
+      "id": 27,
+      "title": "Refresh pricing page screenshots",
+      "identifier": "#4",
+      "projectId": 4,
+      "projectTitle": "Marketing",
+      "projectColor": "#ca8a04",
+      "done": false,
+      "doneAt": null,
+      "priority": 2,
+      "due": "2026-12-03T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 0,
+      "labels": [
+        {
+          "id": 1,
+          "title": "design",
+          "color": "#be185d"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/27"
+    },
+    {
+      "id": 17,
+      "title": "Fix keyboard covering input on iOS",
+      "identifier": "#8",
+      "projectId": 3,
+      "projectTitle": "Mobile app",
+      "projectColor": "#2563eb",
+      "done": false,
+      "doneAt": null,
+      "priority": 4,
+      "due": "2026-12-04T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 0,
+      "labels": [
+        {
+          "id": 4,
+          "title": "bug",
+          "color": "#dc2626"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": 8,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/17"
+    }
+  ],
+  "today": [
+    {
+      "id": 28,
+      "title": "Renew TLS certificates",
+      "identifier": "#1",
+      "projectId": 5,
+      "projectTitle": "Operations",
+      "projectColor": "#7c3aed",
+      "done": false,
+      "doneAt": null,
+      "priority": 4,
+      "due": "2026-12-05T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 0,
+      "labels": [],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/28"
+    }
+  ],
+  "upcoming": [
+    {
+      "id": 25,
+      "title": "Newsletter: December issue",
+      "identifier": "#2",
+      "projectId": 4,
+      "projectTitle": "Marketing",
+      "projectColor": "#ca8a04",
+      "done": false,
+      "doneAt": null,
+      "priority": 2,
+      "due": "2026-12-06T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 50,
+      "labels": [
+        {
+          "id": 6,
+          "title": "content",
+          "color": "#ca8a04"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/25"
+    },
+    {
+      "id": 13,
+      "title": "Onboarding checklist component",
+      "identifier": "#4",
+      "projectId": 3,
+      "projectTitle": "Mobile app",
+      "projectColor": "#2563eb",
+      "done": false,
+      "doneAt": null,
+      "priority": 3,
+      "due": "2026-12-07T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 60,
+      "labels": [
+        {
+          "id": 2,
+          "title": "frontend",
+          "color": "#2563eb"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": 8,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/13"
+    },
+    {
+      "id": 16,
+      "title": "Empty states for first run",
+      "identifier": "#7",
+      "projectId": 3,
+      "projectTitle": "Mobile app",
+      "projectColor": "#2563eb",
+      "done": false,
+      "doneAt": null,
+      "priority": 0,
+      "due": "2026-12-08T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 30,
+      "labels": [
+        {
+          "id": 1,
+          "title": "design",
+          "color": "#be185d"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": 8,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/16"
+    },
+    {
+      "id": 14,
+      "title": "Push notification permission prompt",
+      "identifier": "#5",
+      "projectId": 3,
+      "projectTitle": "Mobile app",
+      "projectColor": "#2563eb",
+      "done": false,
+      "doneAt": null,
+      "priority": 2,
+      "due": "2026-12-09T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 0,
+      "labels": [
+        {
+          "id": 2,
+          "title": "frontend",
+          "color": "#2563eb"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": 8,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/14"
+    },
+    {
+      "id": 29,
+      "title": "Quarterly backup restore test",
+      "identifier": "#2",
+      "projectId": 5,
+      "projectTitle": "Operations",
+      "projectColor": "#7c3aed",
+      "done": false,
+      "doneAt": null,
+      "priority": 3,
+      "due": "2026-12-10T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 0,
+      "labels": [],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/29"
+    },
+    {
+      "id": 15,
+      "title": "Analytics events for onboarding funnel",
+      "identifier": "#6",
+      "projectId": 3,
+      "projectTitle": "Mobile app",
+      "projectColor": "#2563eb",
+      "done": false,
+      "doneAt": null,
+      "priority": 2,
+      "due": "2026-12-11T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 0,
+      "labels": [
+        {
+          "id": 3,
+          "title": "backend",
+          "color": "#0d9488"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": 8,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/15"
+    }
+  ],
+  "inProgress": [
+    {
+      "id": 3,
+      "title": "Wireframes for key pages",
+      "identifier": "#3",
+      "projectId": 2,
+      "projectTitle": "Website relaunch",
+      "projectColor": "#0d9488",
+      "done": false,
+      "doneAt": null,
+      "priority": 3,
+      "due": null,
+      "start": "2026-11-29T08:00:00Z",
+      "end": "2026-12-08T16:00:00Z",
+      "percent": 70,
+      "labels": [
+        {
+          "id": 1,
+          "title": "design",
+          "color": "#be185d"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [
+        2
+      ],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/3"
+    },
+    {
+      "id": 13,
+      "title": "Onboarding checklist component",
+      "identifier": "#4",
+      "projectId": 3,
+      "projectTitle": "Mobile app",
+      "projectColor": "#2563eb",
+      "done": false,
+      "doneAt": null,
+      "priority": 3,
+      "due": "2026-12-07T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 60,
+      "labels": [
+        {
+          "id": 2,
+          "title": "frontend",
+          "color": "#2563eb"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": 8,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/13"
+    },
+    {
+      "id": 25,
+      "title": "Newsletter: December issue",
+      "identifier": "#2",
+      "projectId": 4,
+      "projectTitle": "Marketing",
+      "projectColor": "#ca8a04",
+      "done": false,
+      "doneAt": null,
+      "priority": 2,
+      "due": "2026-12-06T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 50,
+      "labels": [
+        {
+          "id": 6,
+          "title": "content",
+          "color": "#ca8a04"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/25"
+    },
+    {
+      "id": 16,
+      "title": "Empty states for first run",
+      "identifier": "#7",
+      "projectId": 3,
+      "projectTitle": "Mobile app",
+      "projectColor": "#2563eb",
+      "done": false,
+      "doneAt": null,
+      "priority": 0,
+      "due": "2026-12-08T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 30,
+      "labels": [
+        {
+          "id": 1,
+          "title": "design",
+          "color": "#be185d"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": 8,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/16"
+    },
+    {
+      "id": 5,
+      "title": "Write page copy",
+      "identifier": "#5",
+      "projectId": 2,
+      "projectTitle": "Website relaunch",
+      "projectColor": "#0d9488",
+      "done": false,
+      "doneAt": null,
+      "priority": 0,
+      "due": null,
+      "start": "2026-12-05T08:00:00Z",
+      "end": "2026-12-17T16:00:00Z",
+      "percent": 20,
+      "labels": [
+        {
+          "id": 6,
+          "title": "content",
+          "color": "#ca8a04"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/5"
+    }
+  ],
+  "projects": [
+    {
+      "id": 3,
+      "title": "Mobile app",
+      "color": "#2563eb",
+      "open": 11,
+      "overdue": 1,
+      "doneWeek": 3
+    },
+    {
+      "id": 4,
+      "title": "Marketing",
+      "color": "#ca8a04",
+      "open": 4,
+      "overdue": 1,
+      "doneWeek": 0
+    },
+    {
+      "id": 5,
+      "title": "Operations",
+      "color": "#7c3aed",
+      "open": 4,
+      "overdue": 1,
+      "doneWeek": 0
+    },
+    {
+      "id": 2,
+      "title": "Website relaunch",
+      "color": "#0d9488",
+      "open": 7,
+      "overdue": 0,
+      "doneWeek": 2
+    }
+  ],
+  "sprint": {
+    "id": 8,
+    "name": "Sprint 12",
+    "start": "2026-11-30",
+    "end": "2026-12-13",
+    "goal": "Onboarding flow live for all new users",
+    "state": "active",
+    "color": "#2563eb",
+    "stats": {
+      "total": 6,
+      "done": 1,
+      "burndown": [
+        {
+          "date": "2026-11-30",
+          "remaining": 6,
+          "ideal": 6
+        },
+        {
+          "date": "2026-12-01",
+          "remaining": 6,
+          "ideal": 5.5
+        },
+        {
+          "date": "2026-12-02",
+          "remaining": 6,
+          "ideal": 5.1
+        },
+        {
+          "date": "2026-12-03",
+          "remaining": 6,
+          "ideal": 4.6
+        },
+        {
+          "date": "2026-12-04",
+          "remaining": 6,
+          "ideal": 4.2
+        },
+        {
+          "date": "2026-12-05",
+          "remaining": 5,
+          "ideal": 3.7
+        }
+      ],
+      "daysLeft": 8
+    }
+  }
+}

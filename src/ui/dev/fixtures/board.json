@@ -1,0 +1,259 @@
+{
+  "view": "board",
+  "vikunjaUrl": "http://localhost:3457",
+  "timezone": "Europe/Warsaw",
+  "generatedAt": "2026-12-05T06:19:55.871Z",
+  "source": {
+    "tool": "vikunja_show_board",
+    "args": {
+      "sprint": 8
+    }
+  },
+  "title": "Sprint 12",
+  "scope": {
+    "kind": "sprint",
+    "sprintId": 8
+  },
+  "columns": [
+    {
+      "key": "todo",
+      "title": "To-Do",
+      "limit": 0,
+      "isDone": false,
+      "buckets": [
+        {
+          "projectId": 3,
+          "viewId": 16,
+          "bucketId": 10
+        }
+      ],
+      "tasks": [
+        {
+          "id": 17,
+          "title": "Fix keyboard covering input on iOS",
+          "identifier": "#8",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 4,
+          "due": "2026-12-04T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 4,
+              "title": "bug",
+              "color": "#dc2626"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 10,
+          "position": 2048,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/17"
+        },
+        {
+          "id": 16,
+          "title": "Empty states for first run",
+          "identifier": "#7",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 0,
+          "due": "2026-12-08T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 30,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 10,
+          "position": 4096,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/16"
+        },
+        {
+          "id": 15,
+          "title": "Analytics events for onboarding funnel",
+          "identifier": "#6",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": "2026-12-11T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 3,
+              "title": "backend",
+              "color": "#0d9488"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 10,
+          "position": 8192,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/15"
+        },
+        {
+          "id": 14,
+          "title": "Push notification permission prompt",
+          "identifier": "#5",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": "2026-12-09T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 10,
+          "position": 16384,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/14"
+        },
+        {
+          "id": 13,
+          "title": "Onboarding checklist component",
+          "identifier": "#4",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 3,
+          "due": "2026-12-07T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 60,
+          "labels": [
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 10,
+          "position": 32768,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/13"
+        }
+      ]
+    },
+    {
+      "key": "doing",
+      "title": "Doing",
+      "limit": 0,
+      "isDone": false,
+      "buckets": [
+        {
+          "projectId": 3,
+          "viewId": 16,
+          "bucketId": 11
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "key": "done",
+      "title": "Done",
+      "limit": 0,
+      "isDone": true,
+      "buckets": [
+        {
+          "projectId": 3,
+          "viewId": 16,
+          "bucketId": 12
+        }
+      ],
+      "tasks": [
+        {
+          "id": 12,
+          "title": "Sign up with email and magic link",
+          "identifier": "#3",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": true,
+          "doneAt": "2026-12-05T06:19:37Z",
+          "priority": 3,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 3,
+              "title": "backend",
+              "color": "#0d9488"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 12,
+          "position": 196608,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/12"
+        }
+      ]
+    }
+  ],
+  "sprint": {
+    "id": 8,
+    "name": "Sprint 12",
+    "start": "2026-11-30",
+    "end": "2026-12-13",
+    "goal": "Onboarding flow live for all new users",
+    "state": "active",
+    "color": "#2563eb"
+  },
+  "notes": []
+}

@@ -1,0 +1,505 @@
+{
+  "view": "board",
+  "vikunjaUrl": "http://localhost:3457",
+  "timezone": "Europe/Warsaw",
+  "generatedAt": "2026-12-05T06:19:55.874Z",
+  "source": {
+    "tool": "vikunja_show_board",
+    "args": {
+      "project": 3
+    }
+  },
+  "title": "Mobile app",
+  "scope": {
+    "kind": "project",
+    "projectId": 3,
+    "viewId": 16
+  },
+  "columns": [
+    {
+      "key": "todo",
+      "title": "To-Do",
+      "limit": 0,
+      "isDone": false,
+      "buckets": [
+        {
+          "projectId": 3,
+          "viewId": 16,
+          "bucketId": 10
+        }
+      ],
+      "tasks": [
+        {
+          "id": 23,
+          "title": "Localize to German and Polish",
+          "identifier": "#14",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 1,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 6,
+              "title": "content",
+              "color": "#ca8a04"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": 10,
+          "position": 32,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/23"
+        },
+        {
+          "id": 22,
+          "title": "Crash reporting dashboard",
+          "identifier": "#13",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 3,
+              "title": "backend",
+              "color": "#0d9488"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": 10,
+          "position": 64,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/22"
+        },
+        {
+          "id": 21,
+          "title": "Tablet layout",
+          "identifier": "#12",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": 10,
+          "position": 128,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/21"
+        },
+        {
+          "id": 20,
+          "title": "Dark mode polish",
+          "identifier": "#11",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 1,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": null,
+          "bucketId": 10,
+          "position": 256,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/20"
+        },
+        {
+          "id": 19,
+          "title": "Conflict resolution UI",
+          "identifier": "#10",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 0,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            },
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 9,
+          "bucketId": 10,
+          "position": 512,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/19"
+        },
+        {
+          "id": 18,
+          "title": "Offline queue for writes",
+          "identifier": "#9",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 3,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 3,
+              "title": "backend",
+              "color": "#0d9488"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 9,
+          "bucketId": 10,
+          "position": 1024,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/18"
+        },
+        {
+          "id": 17,
+          "title": "Fix keyboard covering input on iOS",
+          "identifier": "#8",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 4,
+          "due": "2026-12-04T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 4,
+              "title": "bug",
+              "color": "#dc2626"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 10,
+          "position": 2048,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/17"
+        },
+        {
+          "id": 16,
+          "title": "Empty states for first run",
+          "identifier": "#7",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 0,
+          "due": "2026-12-08T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 30,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 10,
+          "position": 4096,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/16"
+        },
+        {
+          "id": 15,
+          "title": "Analytics events for onboarding funnel",
+          "identifier": "#6",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": "2026-12-11T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 3,
+              "title": "backend",
+              "color": "#0d9488"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 10,
+          "position": 8192,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/15"
+        },
+        {
+          "id": 14,
+          "title": "Push notification permission prompt",
+          "identifier": "#5",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 2,
+          "due": "2026-12-09T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 10,
+          "position": 16384,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/14"
+        },
+        {
+          "id": 13,
+          "title": "Onboarding checklist component",
+          "identifier": "#4",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": false,
+          "doneAt": null,
+          "priority": 3,
+          "due": "2026-12-07T16:00:00Z",
+          "start": null,
+          "end": null,
+          "percent": 60,
+          "labels": [
+            {
+              "id": 2,
+              "title": "frontend",
+              "color": "#2563eb"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 10,
+          "position": 32768,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/13"
+        }
+      ]
+    },
+    {
+      "key": "doing",
+      "title": "Doing",
+      "limit": 0,
+      "isDone": false,
+      "buckets": [
+        {
+          "projectId": 3,
+          "viewId": 16,
+          "bucketId": 11
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "key": "done",
+      "title": "Done",
+      "limit": 0,
+      "isDone": true,
+      "buckets": [
+        {
+          "projectId": 3,
+          "viewId": 16,
+          "bucketId": 12
+        }
+      ],
+      "tasks": [
+        {
+          "id": 10,
+          "title": "Welcome screens",
+          "identifier": "#1",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": true,
+          "doneAt": "2026-12-05T06:19:37Z",
+          "priority": 0,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 1,
+              "title": "design",
+              "color": "#be185d"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 7,
+          "bucketId": 12,
+          "position": 65536,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/10"
+        },
+        {
+          "id": 11,
+          "title": "Fix crash on Android 13 camera",
+          "identifier": "#2",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": true,
+          "doneAt": "2026-12-05T06:19:37Z",
+          "priority": 4,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 4,
+              "title": "bug",
+              "color": "#dc2626"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 7,
+          "bucketId": 12,
+          "position": 131072,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/11"
+        },
+        {
+          "id": 12,
+          "title": "Sign up with email and magic link",
+          "identifier": "#3",
+          "projectId": 3,
+          "projectTitle": "Mobile app",
+          "projectColor": "#2563eb",
+          "done": true,
+          "doneAt": "2026-12-05T06:19:37Z",
+          "priority": 3,
+          "due": null,
+          "start": null,
+          "end": null,
+          "percent": 0,
+          "labels": [
+            {
+              "id": 3,
+              "title": "backend",
+              "color": "#0d9488"
+            }
+          ],
+          "assignees": [],
+          "color": null,
+          "sprintId": 8,
+          "bucketId": 12,
+          "position": 196608,
+          "waitsFor": [],
+          "repeats": false,
+          "hasDescription": false,
+          "url": "http://localhost:3457/tasks/12"
+        }
+      ]
+    }
+  ],
+  "sprint": null,
+  "notes": []
+}

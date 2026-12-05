@@ -1,0 +1,378 @@
+{
+  "view": "timeline",
+  "vikunjaUrl": "http://localhost:3457",
+  "timezone": "Europe/Warsaw",
+  "generatedAt": "2026-12-05T06:19:55.879Z",
+  "source": {
+    "tool": "vikunja_show_timeline",
+    "args": {
+      "project": 2
+    }
+  },
+  "title": "Website relaunch",
+  "range": {
+    "start": "2026-11-09",
+    "end": "2027-01-14"
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Discovery interviews",
+      "identifier": "#1",
+      "projectId": 2,
+      "projectTitle": "Website relaunch",
+      "projectColor": "#0d9488",
+      "done": true,
+      "doneAt": "2026-12-05T06:19:37Z",
+      "priority": 0,
+      "due": null,
+      "start": "2026-11-11T08:00:00Z",
+      "end": "2026-11-20T16:00:00Z",
+      "percent": 100,
+      "labels": [
+        {
+          "id": 5,
+          "title": "research",
+          "color": "#7c3aed"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/1"
+    },
+    {
+      "id": 2,
+      "title": "Information architecture",
+      "identifier": "#2",
+      "projectId": 2,
+      "projectTitle": "Website relaunch",
+      "projectColor": "#0d9488",
+      "done": true,
+      "doneAt": "2026-12-05T06:19:37Z",
+      "priority": 0,
+      "due": null,
+      "start": "2026-11-21T08:00:00Z",
+      "end": "2026-11-29T16:00:00Z",
+      "percent": 100,
+      "labels": [
+        {
+          "id": 1,
+          "title": "design",
+          "color": "#be185d"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [
+        1
+      ],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/2"
+    },
+    {
+      "id": 3,
+      "title": "Wireframes for key pages",
+      "identifier": "#3",
+      "projectId": 2,
+      "projectTitle": "Website relaunch",
+      "projectColor": "#0d9488",
+      "done": false,
+      "doneAt": null,
+      "priority": 3,
+      "due": null,
+      "start": "2026-11-29T08:00:00Z",
+      "end": "2026-12-08T16:00:00Z",
+      "percent": 70,
+      "labels": [
+        {
+          "id": 1,
+          "title": "design",
+          "color": "#be185d"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [
+        2
+      ],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/3"
+    },
+    {
+      "id": 5,
+      "title": "Write page copy",
+      "identifier": "#5",
+      "projectId": 2,
+      "projectTitle": "Website relaunch",
+      "projectColor": "#0d9488",
+      "done": false,
+      "doneAt": null,
+      "priority": 0,
+      "due": null,
+      "start": "2026-12-05T08:00:00Z",
+      "end": "2026-12-17T16:00:00Z",
+      "percent": 20,
+      "labels": [
+        {
+          "id": 6,
+          "title": "content",
+          "color": "#ca8a04"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/5"
+    },
+    {
+      "id": 4,
+      "title": "Visual design system",
+      "identifier": "#4",
+      "projectId": 2,
+      "projectTitle": "Website relaunch",
+      "projectColor": "#0d9488",
+      "done": false,
+      "doneAt": null,
+      "priority": 3,
+      "due": null,
+      "start": "2026-12-07T08:00:00Z",
+      "end": "2026-12-19T16:00:00Z",
+      "percent": 0,
+      "labels": [
+        {
+          "id": 1,
+          "title": "design",
+          "color": "#be185d"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [
+        3
+      ],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/4"
+    },
+    {
+      "id": 6,
+      "title": "Build pages in CMS",
+      "identifier": "#6",
+      "projectId": 2,
+      "projectTitle": "Website relaunch",
+      "projectColor": "#0d9488",
+      "done": false,
+      "doneAt": null,
+      "priority": 2,
+      "due": null,
+      "start": "2026-12-18T08:00:00Z",
+      "end": "2027-01-04T16:00:00Z",
+      "percent": 0,
+      "labels": [
+        {
+          "id": 2,
+          "title": "frontend",
+          "color": "#2563eb"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [
+        4,
+        5
+      ],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/6"
+    },
+    {
+      "id": 7,
+      "title": "SEO redirects map",
+      "identifier": "#7",
+      "projectId": 2,
+      "projectTitle": "Website relaunch",
+      "projectColor": "#0d9488",
+      "done": false,
+      "doneAt": null,
+      "priority": 0,
+      "due": null,
+      "start": "2026-12-27T08:00:00Z",
+      "end": "2027-01-02T16:00:00Z",
+      "percent": 0,
+      "labels": [
+        {
+          "id": 3,
+          "title": "backend",
+          "color": "#0d9488"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/7"
+    },
+    {
+      "id": 8,
+      "title": "QA and accessibility audit",
+      "identifier": "#8",
+      "projectId": 2,
+      "projectTitle": "Website relaunch",
+      "projectColor": "#0d9488",
+      "done": false,
+      "doneAt": null,
+      "priority": 4,
+      "due": null,
+      "start": "2027-01-03T08:00:00Z",
+      "end": "2027-01-09T16:00:00Z",
+      "percent": 0,
+      "labels": [
+        {
+          "id": 2,
+          "title": "frontend",
+          "color": "#2563eb"
+        }
+      ],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [
+        6
+      ],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/8"
+    },
+    {
+      "id": 9,
+      "title": "Launch",
+      "identifier": "#9",
+      "projectId": 2,
+      "projectTitle": "Website relaunch",
+      "projectColor": "#0d9488",
+      "done": false,
+      "doneAt": null,
+      "priority": 5,
+      "due": "2027-01-10T16:00:00Z",
+      "start": null,
+      "end": null,
+      "percent": 0,
+      "labels": [],
+      "assignees": [],
+      "color": null,
+      "sprintId": null,
+      "bucketId": null,
+      "position": 0,
+      "waitsFor": [
+        7,
+        8
+      ],
+      "repeats": false,
+      "hasDescription": false,
+      "url": "http://localhost:3457/tasks/9"
+    }
+  ],
+  "unscheduled": [],
+  "dependencies": [
+    {
+      "from": 1,
+      "to": 2,
+      "kind": "precedes"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "kind": "precedes"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "kind": "precedes"
+    },
+    {
+      "from": 4,
+      "to": 6,
+      "kind": "precedes"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "kind": "precedes"
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "kind": "precedes"
+    },
+    {
+      "from": 7,
+      "to": 9,
+      "kind": "precedes"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "kind": "precedes"
+    }
+  ],
+  "sprints": [
+    {
+      "id": 7,
+      "name": "Sprint 11",
+      "start": "2026-11-16",
+      "end": "2026-11-29",
+      "goal": "Checkout redesign shipped to beta",
+      "state": "closed",
+      "color": "#64748b"
+    },
+    {
+      "id": 8,
+      "name": "Sprint 12",
+      "start": "2026-11-30",
+      "end": "2026-12-13",
+      "goal": "Onboarding flow live for all new users",
+      "state": "active",
+      "color": "#2563eb"
+    },
+    {
+      "id": 9,
+      "name": "Sprint 13",
+      "start": "2026-12-14",
+      "end": "2026-12-27",
+      "goal": "Offline mode and sync conflicts",
+      "state": "planned",
+      "color": "#0d9488"
+    }
+  ]
+}
