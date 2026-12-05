@@ -100,9 +100,10 @@ docker compose up -d --build
 The container listens on `127.0.0.1:3000`. Put HTTPS in front of it (Caddy, nginx, Cloudflare Tunnel)
 and connect your client to `https://your-host/mcp`.
 
-Clients authenticate with `Authorization: Bearer <MCP_AUTH_TOKEN>`. Some connector UIs only offer
-OAuth or no authentication. For those, set `ALLOW_TOKEN_IN_PATH=true` and use
-`https://your-host/mcp/<MCP_AUTH_TOKEN>` as the URL. Treat that URL as a secret, because proxies may log it.
+Clients authenticate with `Authorization: Bearer <MCP_AUTH_TOKEN>`. Claude custom connectors accept
+a static header like this. For a client that can only do OAuth or no authentication, set
+`ALLOW_TOKEN_IN_PATH=true` and use `https://your-host/mcp/<MCP_AUTH_TOKEN>` as the URL. Treat that URL
+as a secret, because proxies may log it.
 
 Without Docker: `npm ci && npm run build && node dist/server/cli.js --http`.
 
