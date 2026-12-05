@@ -276,6 +276,27 @@ export async function buildBoard(
     };
   }
 
+  // No arguments: the current sprint if there is one, otherwise all open work.
+  const noScope = (args.sprint === undefined || args.sprint === "") && !args.filter;
+  if (noScope && !currentSprint(base.sprints, tz)) {
+    const filter = "done = false";
+    const tasks = await ctx.client.getAllTasks({ filter, filter_timezone: tz });
+    const projectIds = [...new Set(tasks.map((t) => t.project_id))];
+    const { columns, notes } = await mergedColumns(ctx, base, projectIds, filter);
+    return {
+      view: {
+        view: "board",
+        ...meta(ctx, base, "vikunja_show_board", {}),
+        title: "All open work",
+        scope: { kind: "filter", filter },
+        columns,
+        sprint: null,
+        notes,
+      },
+      summary: boardSummary(`Board of all open work across ${projectIds.length} project(s); there is no current sprint.`, columns),
+    };
+  }
+
   if (args.sprint !== undefined || !args.filter) {
     const sprint = requireSprint(ctx, base, args.sprint);
     const filter = `labels in ${sprint.id}`;
