@@ -9,11 +9,21 @@ Vikunja is the free, self-hosted store underneath. The views here are built for 
 copied from Vikunja, so they also add things Vikunja lacks: sprints across projects, one board
 over several projects, and dependency conflicts on the timeline.
 
+![Sprint board, a card dragged to another column](docs/screenshots/board-drag.gif)
+
 ![Dashboard](docs/screenshots/dashboard.png)
 
 | Sprint planner (dark host) | Timeline |
 | --- | --- |
 | ![Sprint planner](docs/screenshots/sprint.png) | ![Timeline](docs/screenshots/timeline.png) |
+
+## Why this one
+
+- **The chat gets a UI, not a JSON dump.** Five views rendered as [MCP Apps](https://modelcontextprotocol.io/extensions/apps) in Claude, ChatGPT and VS Code; edits in a view are written straight to Vikunja, with Undo.
+- **One remote server, your whole team.** OAuth 2.1 sign-in (PKCE, DCR, refresh rotation) against Vikunja accounts, 2FA included — or a single shared token if that is all you need.
+- **Sprints without a plugin.** Planned on top of plain Vikunja labels and dates, so nothing is locked in.
+- **Honest dates.** `2026-12-09` means your midnight, not UTC; deadlines count end dates; a repeating task survives timezone changes.
+- **Tested like production.** 238 tests: unit, live integration, the OAuth flow with the official client, and the views end to end in a real MCP Apps host.
 
 ## What you get
 
@@ -68,7 +78,7 @@ Vikunja has no sprints, so this server keeps them in plain Vikunja data you can 
 ### Locally over stdio (Claude Desktop, Claude Code, Cursor, VS Code)
 
 ```bash
-git clone https://github.com/<you>/vikunja-mcp-apps.git
+git clone https://github.com/Nikospy/vikunja-mcp-apps.git
 cd vikunja-mcp-apps
 npm ci && npm run build
 ```
